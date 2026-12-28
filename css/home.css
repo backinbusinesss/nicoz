@@ -156,7 +156,7 @@
   .film .f-doppio { grid-column: 1 / -1; }
   .film .f-alto { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 9 / 14; }
   .film figcaption { padding: 3rem .9rem .85rem; }
-  .vie a { padding: 1.1rem; } .vie span { font-size: .95rem; letter-spacing: -.02em; }
+  .vie a { padding: 1rem; } .vie span { font-size: min(.95rem, 3.6vw); letter-spacing: -.025em; }
   .muro { grid-template-columns: 1fr; }
   .lav, .lav.medio, .lav.grande { grid-column: 1; }
   .lav.grande .vetrina { aspect-ratio: 16 / 11; border-radius: 10px; }
