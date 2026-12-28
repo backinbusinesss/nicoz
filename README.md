@@ -22,7 +22,7 @@ button (`js/fab.js` → `css/catalog.css`).
 - `js/lettere.js`: the interactive chrome letters (three.js r128); shapes in `dati/lettere.json` and reflections in `img/riflessi.jpg`, both exported from Blender.
 - English text is written in the page; the Italian version sits in each element's `data-it`.
 - Works are the `<article class="lav">` blocks; `data-g` is `live`, `app` or `prop` and drives the filter. Photos are in `img/lavori/`.
-- Redesign proposals must keep their "not commissioned / not the official site" label.
+- Illustrative demos must keep their "Illustrative demo, not the original site" label and the note above them.
 - Colours and fonts shared by every page are the variables at the top of `css/style.css`.
 - The previous design is kept in the `versione-vecchia` branch.
 

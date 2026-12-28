@@ -77,8 +77,9 @@
 .lav.grande .stato { padding-top: .35rem; min-width: 11rem; justify-content: flex-end; }
 .vetrina .tel { position: absolute; width: 15%; height: auto; aspect-ratio: 390 / 844; right: 4%; bottom: -7%; object-fit: cover; border-radius: clamp(10px, 1.5vw, 24px); border: clamp(3px, .4vw, 6px) solid #1b2025; box-shadow: 0 0 0 1px #56616a, 0 30px 70px rgb(0 0 0 / .75); transition: transform .7s var(--ease); }
 .lav:hover .tel { transform: translateY(-9%); }
-.piu { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: flex; flex-wrap: wrap; gap: 1.4rem 2rem; align-items: center; justify-content: space-between; }
-.nota { max-width: 74ch; color: var(--dimmed); }
+.muro-testa { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: end; padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.muro-testa h3 { font-size: clamp(1.7rem, 2.9vw, 2.9rem); line-height: 1.05; }
+.muro-testa .testo { max-width: 62ch; }
 
 /* ---------- pila dei siti online ---------- */
 .pila[hidden], .muro[hidden] { display: none; }
@@ -148,7 +149,7 @@
   .lav.grande .stato { justify-content: flex-start; }
 }
 @media (max-width: 760px) {
-  .testa { grid-template-columns: 1fr; }
+  .testa, .muro-testa { grid-template-columns: 1fr; }
   .apre-giu { grid-template-columns: 1fr; gap: 1.3rem; }
   .apre-azioni { justify-content: flex-start; flex-direction: row-reverse; justify-content: flex-end; }
   #lettere { inset: 76px 0 clamp(12rem, 26svh, 15rem); }

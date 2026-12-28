@@ -295,8 +295,8 @@
 
   /* meta description per page: [EN, IT] */
   const DESC = {
-    home: ['Nicoz makes websites, apps, 3D animation and short ads. See 18 works: live sites and redesign proposals.',
-           'Nicoz crea siti, app, animazioni 3D e spot brevi. Guarda 18 lavori: siti online e proposte di restyling.'],
+    home: ['Nicoz makes websites, apps, 3D animation and short ads. See three live sites and 15 illustrative demos built on custom templates.',
+           'Nicoz crea siti, app, animazioni 3D e spot brevi. Guarda tre siti online e 15 demo illustrative basate su template custom.'],
     catalogo: ['Nicoz services catalog: static websites, e-commerce, 3D & motion, bots and more. Fixed prices, WhatsApp ordering, bundles included.',
                'Il catalogo dei servizi di Nicoz: siti statici, e-commerce, 3D e animazioni, bot e altro. Prezzi fissi, ordini su WhatsApp e pacchetti.'],
     build: ['Tell Nicoz about your project in three quick steps: pick the products, describe the idea, leave a contact. You get a reference number and a pre-filled WhatsApp message.',
