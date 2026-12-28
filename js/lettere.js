@@ -101,10 +101,24 @@
   mira.set(99, 99, 0);
   document.getElementById('scuoti')?.addEventListener('click', () => L.forEach((m, i) => setTimeout(() => { const u = m.userData; u.v.y = 7 + i * .5; u.w.y += 12.6; }, i * 70)));
 
+  /* scorrendo via, le lettere volano verso chi guarda; la posizione vera resta intatta */
+  let via = 0;
+  const vola = () => {
+    if (REDUCED || via < .002) return null;
+    const k = via * via * (3 - 2 * via);
+    return L.map((m, i) => {
+      const s = [m.position.clone(), m.rotation.clone()], a = i - (L.length - 1) / 2;
+      m.position.x += a * k * 2.1; m.position.y += k * (1.1 + (i % 2) * 1.5); m.position.z += k * (cam.position.z * (.34 + (i * 7 % 5) * .1));
+      m.rotation.y += k * (i % 2 ? -2.6 : 2.2); m.rotation.x += k * (i % 3 - 1) * 1.1; m.rotation.z += k * a * -.22;
+      return s;
+    });
+  };
   const disegna = () => {
+    const salvo = vola();
     SP.rotation.y = G.rotation.y;
     for (const m of L) { const o = m.userData.ombra; o.position.copy(m.position); o.rotation.copy(m.rotation); o.scale.copy(m.scale); }
     renderer.render(scene, cam);
+    if (salvo) L.forEach((m, i) => { m.position.copy(salvo[i][0]); m.rotation.copy(salvo[i][1]); });
   };
   let tempo = 0, prima = 0;
   const T = Math.PI * 2;
@@ -144,6 +158,7 @@
   const giro = ora => {
     if (ferma) return;
     const dt = Math.min(.05, (ora - prima) / 1000 || .016); prima = ora;
+    via += (Math.min(1, Math.max(0, scrollY / (innerHeight * .92))) - via) * Math.min(1, dt * 9);
     for (let i = 0; i < 3; i++) passo(dt / 3);
     disegna(); requestAnimationFrame(giro);
   };

@@ -67,52 +67,32 @@
   </div>
 
   <main id="main" class="c-main">
-
-    <!-- ═══════════════════════════════
-         DEMO HERO
-    ═══════════════════════════════ -->
-    <section class="container demo-head">
-      <div data-reveal>
-        <p class="eyebrow"><span class="blink-dot"></span> Live demo — everything runs in your browser</p>
-        <h1 class="h2" id="d-title">Demo</h1>
+    <section class="demo-head">
+      <div>
+        <h1 id="d-title">Demo</h1>
         <p class="demo-sub" id="d-sub"></p>
-        <div class="demo-badges" id="d-badges"></div>
       </div>
+      <p class="demo-prezzo" id="d-price"></p>
     </section>
 
-    <!-- ═══════════════════════════════
-         STAGE (mock browser)
-    ═══════════════════════════════ -->
-    <section class="container" data-reveal>
-      <div class="d-stage">
-        <div class="d-frame" id="d-frame">
-          <div class="d-frame-bar" aria-hidden="true">
-            <span class="d-dots"><i></i><i></i><i></i></span>
-            <span class="d-frame-url" id="d-url">demo.nicozdev.online</span>
-            <span class="d-frame-tag" id="d-tag">interactive</span>
-          </div>
-          <div class="d-view" id="d-view"></div>
-        </div>
-      </div>
+    <div class="d-schede" id="d-switcher" role="group" aria-label="Demo"></div>
 
+    <section class="d-stage">
+      <div class="d-frame" id="d-frame">
+        <div class="d-frame-bar">
+          <span class="d-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="d-frame-url" id="d-url"></span>
+          <span class="d-hint" id="d-hint"></span>
+          <button type="button" id="d-big" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fuori" d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/><path class="dentro" d="M16 9h-5V4M4 11h5v5M11 9l6-6M9 11l-6 6"/></svg></button>
+        </div>
+        <div class="d-view" id="d-view" tabindex="-1"></div>
+      </div>
       <div class="demo-cta-row">
-        <a class="btn btn-solid" id="d-order" target="_blank" rel="noopener" data-magnetic>
-          <span id="d-order-label">Order this</span>
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.19L10.47 5.53a.75.75 0 111.06-1.06l5 5a.75.75 0 010 1.06l-5 5a.75.75 0 11-1.06-1.06l3.47-3.47H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
-        </a>
-        <a class="btn btn-ghost" id="d-build" data-magnetic>Request it</a>
+        <a class="btn btn-solid" id="d-order" target="_blank" rel="noopener"><span id="d-order-label">Order this</span></a>
+        <a class="btn btn-ghost" id="d-build">Request it</a>
         <span class="demo-note" id="d-note"></span>
       </div>
     </section>
-
-    <!-- ═══════════════════════════════
-         ALL DEMOS
-    ═══════════════════════════════ -->
-    <section class="container demo-all" data-reveal>
-      <p class="eyebrow" id="d-all-label">All demos</p>
-      <div class="d-switcher" id="d-switcher"></div>
-    </section>
-
   </main>
 
   <!-- ═══════════════════════════════

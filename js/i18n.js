@@ -269,19 +269,14 @@
     demo: {
       '#nav .nav-links a:nth-of-type(3)': S(['Contact', 'Contatti']),
       '#nav .nav-cta': S(['Catalog', 'Catalogo']),
-      '#nav-panel .nav-panel-links a:nth-of-type(3)': S(['Contact', 'Contatti']),
-
-      '.demo-head .eyebrow': null, /* blink-dot below */
-      '#d-all-label': S(['All website demos', 'Tutte le demo website'])
+      '#nav-panel .nav-panel-links a:nth-of-type(3)': S(['Contact', 'Contatti'])
     }
   };
 
   /* eyebrow items that contain a <span class="blink-dot"> before the text */
   const HTML_TEXT = {
     catalogo: { '.c-hero .eyebrow':              [' Services &amp; pricing', ' Servizi e prezzi'] },
-    build:    { '.wiz-head .eyebrow':            [' Build your idea', ' Realizza la tua idea'] },
-    demo:     { '.demo-head .eyebrow':           [' Live demo — everything runs in your browser',
-                                                 ' Demo dal vivo — tutto gira nel tuo browser'] }
+    build:    { '.wiz-head .eyebrow':            [' Build your idea', ' Realizza la tua idea'] }
   };
 
   /* ── engine ───────────────────────────────────────────── */
