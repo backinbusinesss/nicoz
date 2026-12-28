@@ -41,7 +41,7 @@
   const CHROME = {
     /* meta */
     'head > title': {
-      home: S(['Nicoz — Web Developer & Designer', 'Nicoz — Web Developer & Designer']),
+      home: S(['Nicoz: websites, apps and 3D ads', 'Nicoz: siti, app e spot 3D']),
       catalogo: S(['Nicoz — Services & Pricing', 'Nicoz — Servizi e Prezzi']),
       build: S(['Nicoz — Build Your Idea', 'Nicoz — Realizza la tua idea']),
       demo: S(['Nicoz — Live demos', 'Nicoz — Demo dal vivo'])
@@ -57,8 +57,8 @@
 
     /* footer brand + columns */
     '#footer .footer-brand .footer-tag':
-      S(['Independent web developer &amp; designer. Design and code, same pair of hands.',
-         'Sviluppatore e designer web indipendente. Design e codice, nella stessa coppia di mani.']),
+      S(['Websites, apps and 3D ads. Design and code, same pair of hands.',
+         'Siti, app e spot 3D. Design e codice, nella stessa coppia di mani.']),
     '#footer [aria-label="Footer sitemap"] h4': S(['Sitemap', 'Mappa del sito']),
     '#footer [aria-label="Footer sitemap"] a:nth-of-type(1)': S(['Work', 'Lavori']),
     '#footer [aria-label="Footer sitemap"] a:nth-of-type(2)': S(['Services', 'Servizi']),
@@ -118,115 +118,7 @@
       '#nav .nav-cta': S(['Hire me', 'Lavora con me']),
       '#nav-panel .nav-panel-links a:nth-of-type(3)': S(['About', 'Chi sono']),
       '#nav-panel .nav-panel-links a:nth-of-type(4)': S(['Build your idea', 'Realizza la tua idea']),
-      '#nav-panel .nav-panel-links a:nth-of-type(5)': S(['Contact', 'Contatti']),
-
-      '#hero .hero-eyebrow': null, /* innerHTML contains blink-dot: see HTML_TEXT below */
-      '#hero .hero-desc':
-        S(['I build <em>fast</em>, <em>memorable</em> digital experiences — ' +
-           'from the first pixel through to production.',
-           'Creo esperienze digitali <em>veloci</em> e <em>memorabili</em> — ' +
-           'dal primo pixel fino alla produzione.']),
-      '#hero .btn-solid span': S(['View selected work', 'Guarda i progetti']),
-      '#hero .btn-ghost': S(['Let\u2019s talk', 'Parliamone']),
-      '#hero .hero-meta div:nth-of-type(1) dt': S(['Status', 'Stato']),
-      '#hero .hero-meta div:nth-of-type(1) dd': S(['Freelance &amp; remote', 'Freelance &amp; remoto']),
-      '#hero .hero-meta div:nth-of-type(2) dt': S(['Focus', 'Focus']),
-      '#hero .hero-scroll-hint span': S(['Scroll', 'Scorri']),
-
-      '#projIntro .eyebrow': S(['Selected work', 'Progetti selezionati']),
-      '#projIntro h2': S(['Projects I\u2019ve <em>shipped</em>', 'I progetti che ho <em>realizzato</em>']),
-      '#projIntro .proj-intro-hint': S(['Keep scrolling', 'Continua a scorrere']),
-
-      '#stage3d .pcard:nth-of-type(1) .pcard-desc': S([
-        'Community platform for a motorcycle club: free membership, digital card, ' +
-        'partner discounts, an event calendar and live social tracking. ' +
-        'Built in React Three Fiber with scroll-driven GSAP timelines.',
-        'Piattaforma community per un moto club: iscrizione gratuita, tessera digitale, ' +
-        'sconti partner, calendario eventi e tracking social in tempo reale. ' +
-        'Realizzata in React Three Fiber con timeline GSAP legate allo scroll.']),
-      '#stage3d .pcard:nth-of-type(2) .pcard-desc': S([
-        'Loader platform for Roblox: account system, key-based activation, ' +
-        'hardware locking and a Discord community. Closed beta with ' +
-        'automated build distribution after each game patch.',
-        'Piattaforma di loader per Roblox: sistema di account, attivazione a chiave, ' +
-        'hardware lock e community Discord. Beta chiusa con distribuzione ' +
-        'automatica delle build a ogni patch del gioco.']),
-      '#stage3d .pcard:nth-of-type(3) .pcard-desc': S([
-        'Marketing site for Gambling Island, a Minecraft server built around ' +
-        'casino games. Server status, rules, store and a one-click IP copy — ' +
-        'the page players land on before they join.',
-        'Sito vetrina per Gambling Island, un server Minecraft costruito attorno ' +
-        'ai casino game. Stato del server, regole, store e copia IP con un clic — ' +
-        'la pagina dove i giocatori arrivano prima di entrare.']),
-      '#stage3d .pcard:nth-of-type(4) .pcard-desc': S([
-        'Free streaming platform for movies and TV series. 1080p playback ' +
-        'powered by the VixSrc API with TMDB metadata. Fully open source and ' +
-        'self-hostable in a single container.',
-        'Piattaforma di streaming gratuita per film e serie TV. Riproduzione ' +
-        '1080p con API VixSrc e metadati TMDB. Completamente open source e ' +
-        'self-hostable in un singolo container.']),
-      '#stage3d .pcard:nth-of-type(5) .pcard-desc': S([
-        'Discord username availability checker and sniper with a tiered ' +
-        'subscription model from €7.99 to unlimited. Proxy access, ' +
-        'wordlist uploads and a documented REST API.',
-        'Checker e sniper per username Discord con abbonamenti a livelli, ' +
-        'da €7,99 fino a illimitati. Accesso proxy, upload di wordlist ' +
-        'e REST API documentata.']),
-      '#stage3d .pcard:nth-of-type(1) .pcard-visit': S(['Visit site <span class="visit-arrow">→</span>', 'Visita il sito <span class="visit-arrow">→</span>']),
-      '#stage3d .pcard:nth-of-type(2) .pcard-visit': S(['Visit site <span class="visit-arrow">→</span>', 'Visita il sito <span class="visit-arrow">→</span>']),
-      '#stage3d .pcard:nth-of-type(3) .pcard-visit': S(['Visit site <span class="visit-arrow">→</span>', 'Visita il sito <span class="visit-arrow">→</span>']),
-      '#stage3d .pcard:nth-of-type(4) .pcard-visit': S(['Visit site <span class="visit-arrow">→</span>', 'Visita il sito <span class="visit-arrow">→</span>']),
-      '#stage3d .pcard:nth-of-type(5) .pcard-visit': S(['Visit site <span class="visit-arrow">→</span>', 'Visita il sito <span class="visit-arrow">→</span>']),
-      '#mc-note': S(['Domain is live; the origin was returning 502 at the time of writing.',
-                     'Il dominio è attivo; al momento della stesura l\u2019origine rispondeva 502.']),
-
-      '#about .about-head .eyebrow': S(['About', 'Chi sono']),
-      '#about .about-head h2':
-        S(['I\u2019m Nicoz, a developer who cares about <em>details</em>.',
-           'Sono Nicoz, uno sviluppatore che ci tiene ai <em>dettagli</em>.']),
-      '#about .about-lead': S([
-        'I build web experiences that are fast, visually striking and crafted ' +
-        'with attention to every pixel. From streaming platforms to SaaS tools, ' +
-        'I ship products people actually enjoy using.',
-        'Creo esperienze web veloci, d\u2019impatto e curate al singolo pixel. ' +
-        'Da piattaforme di streaming a strumenti SaaS, consegno prodotti ' +
-        'che è davvero un piacere usare.']),
-      '#about .about-sub': S([
-        'Most of my work is design and engineering at the same time: I set the ' +
-        'visual system, then write the code that runs it — no handoff, no ' +
-        'approximation in the middle.',
-        'Quasi sempre sono design ed engineering insieme: definisco il sistema ' +
-        'visivo e scrivo il codice che lo rende reale — niente passaggi di mano, ' +
-        'nessuna approssimazione a metà.']),
-      '#about .service:nth-of-type(1) h3': S(['Product &amp; UI design', 'Design di prodotto e UI']),
-      '#about .service:nth-of-type(1) p': S(['Design systems, typography, layout and interaction detail — delivered as a working spec, not a static file.',
-                                             'Design system, tipografia, layout e dettaglio d\u2019interazione — consegnati come specifica funzionante, non come file statico.']),
-      '#about .service:nth-of-type(2) h3': S(['Frontend engineering', 'Ingegneria frontend']),
-      '#about .service:nth-of-type(2) p': S(['Hand-written HTML, CSS and JavaScript. Fast, accessible and maintainable, with no framework unless it earns its place.',
-                                             'HTML, CSS e JavaScript scritti a mano. Veloci, accessibili e manutenibili, senza framework se non se lo meritano.']),
-      '#about .service:nth-of-type(3) h3': S(['3D &amp; motion', '3D e motion']),
-      '#about .service:nth-of-type(3) p': S(['Three.js scenes, WebGL shaders and scroll-driven GSAP timelines that support the story instead of slowing the page down.',
-                                             'Scene Three.js, shader WebGL e timeline GSAP legate allo scroll: al servizio della storia, non a rallentarne la pagina.']),
-      '#about .skill-group:nth-of-type(1) h4': S(['Frontend', 'Frontend']),
-      '#about .skill-group:nth-of-type(2) h4': S(['Backend', 'Backend']),
-      '#about .skill-group:nth-of-type(3) h4': S(['Tools', 'Strumenti']),
-      '#about .about-stats div:nth-of-type(1) dd': S(['Projects live', 'Progetti live']),
-      '#about .about-stats div:nth-of-type(2) dd': S(['Custom code', 'Codice custom']),
-      '#about .about-stats div:nth-of-type(3) dd': S(['Passion', 'Passione']),
-
-      '#contact .eyebrow': S(['Get in touch', 'Contattami']),
-      '#contact .contact-title': S(['Let\u2019s build<br/>something <em>great</em>.',
-                                    'Costruiamo<br/>qualcosa di <em>grande</em>.']),
-      '#contact .contact-sub': S(['Have a project in mind? Pick whichever channel suits you.',
-                                  'Hai un progetto in mente? Scegli il canale che preferisci.']),
-      '#contact .contact-alt':
-        S(['Prefer email? <a href="mailto:info@nicozdev.online">info@nicozdev.online</a>',
-           'Preferisci la mail? <a href="mailto:info@nicozdev.online">info@nicozdev.online</a>']),
-      '#contact #contact-pec':
-        S(['Official communications (contracts, legal documents)? ' +
-           '<a href="mailto:help@pec.nicozdev.shop">help@pec.nicozdev.shop</a>',
-           'Comunicazioni ufficiali (contratti, documenti formali)? ' +
-           '<a href="mailto:help@pec.nicozdev.shop">help@pec.nicozdev.shop</a>'])
+      '#nav-panel .nav-panel-links a:nth-of-type(5)': S(['Contact', 'Contatti'])
     },
 
     catalogo: {
@@ -248,8 +140,6 @@
         'Ordina direttamente su WhatsApp, oppure descrivi la tua idea ' +
         'e io compongo il mix giusto per te.']),
 
-      '.c-hero .c-theme [data-theme-choice="dark"]': S(['Dark', 'Scuro']),
-      '.c-hero .c-theme [data-theme-choice="light"]': S(['Light', 'Chiaro']),
 
       'section[aria-label="Products"] .c-section-head .eyebrow': S(['01 — Products', '01 — Prodotti']),
       'section[aria-label="Products"] .c-section-head h2': S(['Everything, <em>priced</em>.', 'Tutto, <em>col prezzo</em>.']),
@@ -393,7 +283,6 @@
 
   /* eyebrow items that contain a <span class="blink-dot"> before the text */
   const HTML_TEXT = {
-    home:     { 'hero .hero-eyebrow':            ['Available for work', 'Disponibile a lavorare'] },
     catalogo: { '.c-hero .eyebrow':              [' Services &amp; pricing', ' Servizi e prezzi'] },
     build:    { '.wiz-head .eyebrow':            [' Build your idea', ' Realizza la tua idea'] },
     demo:     { '.demo-head .eyebrow':           [' Live demo — everything runs in your browser',

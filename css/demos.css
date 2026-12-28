@@ -622,3 +622,15 @@
   .dm-gauges { gap: .5rem; }
   .dm-gauge { width: 84px; }
 }
+
+/* ── NUOVO STILE ─────────────────────────────────────────── */
+.d-frame {
+  --white: #f6f7fb; --muted: rgba(246,247,251,.72); --dimmed: rgba(246,247,251,.55);
+  --bg: #08080c; --bg-raise: #0d0d14; --surface: rgba(255,255,255,.035); --border: rgba(255,255,255,.12); --border-str: rgba(255,255,255,.24);
+  --violet: #7c3aed; --violet-2: #a78bfa; --mint: #06d6a0;
+  color: #f6f7fb; box-shadow: none !important; border-radius: 24px;
+}
+.demo-badges span, .d-switcher button { background: #eef0f6; border-color: transparent; color: var(--ink); font-size: 1rem; text-transform: none; letter-spacing: 0; }
+.demo-badges span.b-price, .d-switcher button.active { background: var(--ink); color: #fff; border-color: transparent; }
+.d-switcher button.active .ds-price { color: #fff; }
+.demo-sub, .demo-note { color: var(--ink); font-size: 1.1rem; }

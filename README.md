@@ -1,20 +1,30 @@
 # Nicoz — Portfolio + Services Catalog
 
 Static site (HTML/CSS/JS) published on GitHub Pages:
-**https://backinbusinesss.github.io/nicoz/**
+**https://nicozdev.online/**
 
 ## Pages
 
 | File            | What it is                                                       |
 |-----------------|------------------------------------------------------------------|
-| `index.html`    | Portfolio (home)                                                 |
+| `index.html`    | Portfolio (home): 3D letters, 3D ads, 24 works, services, contact |
 | `catalogo.html` | Services catalog: 12 products (4 categories: Website / Discord / Telegram / App) + 5 bundles, rendered from JSON |
 | `build.html`    | "Build your idea" — 3-step request wizard                        |
 | `termini.html`  | Terms & conditions                                               |
 | `cookie.html`   | Cookie policy + privacy preferences                              |
 
-Every page (except the wizard itself) shows a floating **“Build your idea”**
+Every page (except the home and the wizard itself) shows a floating **“Build your idea”**
 button (`js/fab.js` → `css/catalog.css`).
+
+## Home page
+
+- `css/home.css`, `js/home.js`: layout, works filter, videos that play only when visible.
+- `js/lettere.js`: the interactive 3D letters (three.js r128).
+- English text is written in the page; the Italian version sits in each element's `data-it`.
+- Works are the `<article class="lav">` blocks; `data-g` is `live`, `app` or `prop` and drives the filter. Photos are in `img/lavori/`.
+- Redesign proposals must keep their "not commissioned / not the official site" label.
+- Colours and fonts shared by every page are the variables at the top of `css/style.css`.
+- The previous design is kept in the `versione-vecchia` branch.
 
 ## Editing products & prices
 

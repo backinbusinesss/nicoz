@@ -6,7 +6,6 @@
    window.NicozI18N.lang === 'it' (falls back to English), and
    everything re-renders on the `nicoz:lang` event.
    Falls back to a friendly error state if the JSON is missing.
-   Also powers the dark/light reading toggle (catalog page only).
    ═══════════════════════════════════════════════════════════ */
 (async () => {
 
@@ -247,26 +246,6 @@
   };
 
   renderAll();
-
-  /* ── reading theme toggle (catalog page only) ────────── */
-  const main = $('.c-main');
-  const THEME_KEY = 'nicoz-catalog-theme';
-  const btns = $$('.c-theme button');
-  if (main && btns.length) {
-    const apply = theme => {
-      main.classList.toggle('light', theme === 'light');
-      btns.forEach(b =>
-        b.classList.toggle('active', b.dataset.themeChoice === theme));
-    };
-    btns.forEach(b => b.addEventListener('click', () => {
-      const theme = b.dataset.themeChoice || 'dark';
-      apply(theme);
-      try { localStorage.setItem(THEME_KEY, theme); } catch { /* private mode */ }
-    }));
-    let saved = 'dark';
-    try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch { /* */ }
-    apply(saved);
-  }
 
   /* ── live language switch: re-render everything ───────── */
   window.addEventListener('nicoz:lang', renderAll);

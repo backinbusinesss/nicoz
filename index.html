@@ -3,46 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicoz — Web Developer &amp; Designer</title>
-  <meta property="og:image" content="https://nicozdev.online/img/og-icon.png" />
-  <meta name="description" content="Nicoz — independent web developer and designer. Frontend engineering, 3D and motion. Selected work: Sponky Squad, Autopsy, Disinfecting, SnipeX." />
-  <meta name="theme-color" content="#08080c" />
-  <meta name="color-scheme" content="dark" />
-
+  <title>Nicoz: websites, apps and 3D ads</title>
+  <meta name="description" content="Nicoz makes websites, apps, 3D animation and short ads. See 24 works: live sites, apps and games, and redesign proposals." />
+  <meta name="theme-color" content="#ffc400" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href="https://nicozdev.online/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nicoz — Web Developer &amp; Designer" />
-  <meta property="og:description" content="Fast, memorable digital experiences built from scratch." />
+  <meta property="og:title" content="Nicoz: websites, apps and 3D ads" />
+  <meta property="og:description" content="Nicoz makes websites, apps, 3D animation and short ads. See 24 works: live sites, apps and games, and redesign proposals." />
   <meta property="og:url" content="https://nicozdev.online/" />
+  <meta property="og:image" content="https://nicozdev.online/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/catalog.css" />
+  <link rel="stylesheet" href="css/home.css" />
   <script src="js/i18n.js"></script>
 </head>
-<body data-page="home">
+<body data-page="home" class="home">
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ══ PRELOADER ══ -->
-  <div id="loader" aria-hidden="true">
-    <div class="loader-mark">NICOZ</div>
-    <div class="loader-track"><span class="loader-fill"></span></div>
-    <p class="loader-meta">Portfolio — 2026</p>
-  </div>
-
-  <!-- ══ AMBIENT LAYERS ══ -->
-  <div id="spotlight" aria-hidden="true"></div>
-  <div id="cursor" aria-hidden="true"><span class="cursor-dot"></span></div>
-
-  <!-- ══ HEADER ══ -->
   <header id="nav">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="Nicoz — home">
+      <a href="#main" class="nav-logo" aria-label="Nicoz — home">
         <span class="nav-logo-mark">NZ</span>
         <span class="nav-logo-word">Nicoz</span>
       </a>
@@ -83,497 +74,320 @@
 
   <main id="main">
 
-    <!-- ═══════════════════════════════
-         HERO
-    ═══════════════════════════════ -->
-    <section id="hero">
-      <canvas id="three-bg" aria-hidden="true"></canvas>
-      <div class="hero-grid-overlay" aria-hidden="true"></div>
-
-      <div class="hero-inner container">
-        <p class="eyebrow hero-eyebrow"><span class="blink-dot"></span> Available for work</p>
-
-        <h1 class="hero-name">Nicoz</h1>
-
-        <p class="hero-role">Web Developer <span class="sep">&amp;</span> Designer</p>
-
-        <p class="hero-desc">
-          I build <em>fast</em>, <em>memorable</em> digital experiences —
-          from the first pixel through to production.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-solid" data-magnetic>
-            <span>View selected work</span>
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-11.25a.75.75 0 00-1.5 0v4.59L7.3 9.27a.75.75 0 00-1.1 1.02l3.25 3.5a.75.75 0 001.1 0l3.25-3.5a.75.75 0 10-1.1-1.02l-1.95 2.1V6.75z" clip-rule="evenodd"/></svg>
-          </a>
-          <a href="#contact" class="btn btn-ghost" data-magnetic>Let&rsquo;s talk</a>
+    <section class="apre">
+      <div id="lettere" aria-hidden="true"><span class="riserva">NICOZ</span></div>
+      <div class="apre-giu largo">
+        <h1 data-it="Siti, app e spot 3D che si fanno notare.">Websites, apps and 3D ads that get noticed.</h1>
+        <div class="apre-azioni">
+          <button type="button" id="scuoti" class="scuoti" data-it="Scuoti le lettere">Shake the letters</button>
+          <a href="#projects" class="btn btn-solid" data-it="Guarda i lavori">See the work</a>
         </div>
-      </div>
-
-      <dl class="hero-meta">
-        <div><dt>Status</dt><dd><span class="blink-dot"></span> Freelance &amp; remote</dd></div>
-        <div><dt>Focus</dt><dd>Frontend · 3D · Motion</dd></div>
-      </dl>
-
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <span>Scroll</span>
-        <i></i>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════
-         MARQUEE
-    ═══════════════════════════════ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Web Development</span><i>✦</i>
-        <span>UI Design</span><i>✦</i>
-        <span>JavaScript</span><i>✦</i>
-        <span>Three.js</span><i>✦</i>
-        <span>Motion</span><i>✦</i>
-        <span>Creative Code</span><i>✦</i>
-        <span>Web Development</span><i>✦</i>
-        <span>UI Design</span><i>✦</i>
-        <span>JavaScript</span><i>✦</i>
-        <span>Three.js</span><i>✦</i>
-        <span>Motion</span><i>✦</i>
-        <span>Creative Code</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ═══════════════════════════════
-         PROJECTS — SCROLL REEL
-    ═══════════════════════════════ -->
-    <section id="projects" aria-label="Selected work">
-      <div id="projects-wrapper">
-        <div id="projects-sticky">
-
-          <div class="reel-counter" aria-hidden="true">
-            <span id="reelIndex">01</span>
-            <span class="reel-counter-sep">/</span>
-            <span id="reelTotal">05</span>
-          </div>
-
-          <div class="proj-intro" id="projIntro">
-            <p class="eyebrow">Selected work</p>
-            <h2 class="h2">Projects I&rsquo;ve <em>shipped</em></h2>
-            <p class="proj-intro-hint">Keep scrolling</p>
-          </div>
-
-          <div class="stage-3d" id="stage3d">
-
-            <!-- ── 01 · SPONKY SQUAD ── -->
-            <article class="pcard" id="pcard-0" data-theme="sponky">
-              <div class="pcard-visual">
-                <div class="mock" data-accent="#22d3ee" data-accent2="#fb923c" data-bg="#06070c">
-                  <div class="mock-bar">
-                    <i></i><i></i><i></i>
-                    <span class="mock-url">sponkysquad.it</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-nav">
-                      <span class="mock-brand">Sponky Squad</span>
-                      <span class="mock-links"><b>Community</b><b>Eventi</b><b>Partner</b></span>
-                      <span class="mock-pill">Entra</span>
-                    </div>
-                    <div class="mock-hero">
-                      <span class="mock-kicker">Club · Italia</span>
-                      <h4>La piattaforma<br/>per motociclisti</h4>
-                      <p>Tessera digitale, sconti partner e raduni in calendario.</p>
-                      <span class="mock-btn">Iscriviti gratis</span>
-                    </div>
-                    <div class="mock-stats">
-                      <span><b>3.500+</b><i>Iscritti</i></span>
-                      <span><b>48+</b><i>Partner</i></span>
-                      <span><b>16</b><i>Eventi</i></span>
-                    </div>
-                    <div class="mock-events">
-                      <span><i class="mock-ev-date">25<small>OTT</small></i><b>Neon Ride Milano</b><em>Night ride</em></span>
-                      <span><i class="mock-ev-date">08<small>NOV</small></i><b>Cisa Brotherhood Run</b><em>Motogiro</em></span>
-                      <span><i class="mock-ev-date">06<small>DIC</small></i><b>Track Pulse Cremona</b><em>Pista</em></span>
-                    </div>
-                    <div class="mock-partners"><span>Partner ufficiali</span><i></i></div>
-                  </div>
-                </div>
-              </div>
-              <div class="pcard-info">
-                <div class="pcard-top">
-                  <span class="pcard-index">01</span>
-                  <span class="pcard-year">2026 · Design &amp; Full-stack</span>
-                </div>
-                <h3 class="pcard-title">Sponky Squad</h3>
-                <p class="pcard-desc">
-                  Community platform for a motorcycle club: free membership, digital card,
-                  partner discounts, an event calendar and live social tracking.
-                  Built in React Three Fiber with scroll-driven GSAP timelines.
-                </p>
-                <ul class="pcard-tags">
-                  <li>React Three Fiber</li><li>GSAP</li><li>Vite</li><li>GitHub Pages</li>
-                </ul>
-                <a href="https://backinbusinesss.github.io/sponky-squad/" target="_blank" rel="noopener" class="pcard-visit">
-                  Visit site <span class="visit-arrow">→</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- ── 02 · AUTOPSY ── -->
-            <article class="pcard" id="pcard-1" data-theme="autopsy">
-              <div class="pcard-visual">
-                <div class="mock" data-accent="#f43f5e" data-accent2="#fb7185" data-bg="#08050a">
-                  <div class="mock-bar">
-                    <i></i><i></i><i></i>
-                    <span class="mock-url">autopsy.lol</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-nav">
-                      <span class="mock-brand">AUTOPSY <b>BETA</b></span>
-                      <span class="mock-links"><b>Login</b><b>Register</b></span>
-                      <span class="mock-pill">Join Discord</span>
-                    </div>
-                    <div class="mock-hero">
-                      <span class="mock-kicker">External loader</span>
-                      <h4>Dissect the game</h4>
-                      <p>Hardware-locked builds, re-dropped after every patch.</p>
-                      <span class="mock-btn">Get started</span>
-                    </div>
-                    <div class="mock-cards">
-                      <span><b>Aimbot</b><i>Sens, FoV and hit radius fully tunable.</i></span>
-                      <span><b>Silent Aim</b><i>Server-side registration, clean replay.</i></span>
-                      <span><b>ESP &amp; Radar</b><i>Health, distance and team tags.</i></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="pcard-info">
-                <div class="pcard-top">
-                  <span class="pcard-index">02</span>
-                  <span class="pcard-year">2026 · Full-stack</span>
-                </div>
-                <h3 class="pcard-title">Autopsy</h3>
-                <p class="pcard-desc">
-                  Loader platform for Roblox: account system, key-based activation,
-                  hardware locking and a Discord community. Closed beta with
-                  automated build distribution after each game patch.
-                </p>
-                <ul class="pcard-tags">
-                  <li>Node.js</li><li>Discord</li><li>Licensing API</li><li>SQLite</li>
-                </ul>
-                <a href="https://autopsy.lol" target="_blank" rel="noopener" class="pcard-visit">
-                  Visit site <span class="visit-arrow">→</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- ── 03 · GAMBLING ISLAND ── -->
-            <article class="pcard" id="pcard-2" data-theme="mc">
-              <div class="pcard-visual">
-                <div class="mock" data-accent="#fbbf24" data-accent2="#34d399" data-bg="#050a07">
-                  <div class="mock-bar">
-                    <i></i><i></i><i></i>
-                    <span class="mock-url">mc.kidnap.lol</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-nav">
-                      <span class="mock-brand">Gambling Island</span>
-                      <span class="mock-links"><b>Store</b><b>Rules</b><b>Vote</b></span>
-                      <span class="mock-pill">Play</span>
-                    </div>
-                    <div class="mock-hero">
-                      <span class="mock-kicker">Minecraft server</span>
-                      <h4>Gambling<br/>Island</h4>
-                      <p>Casino games, player economy and weekly events on a custom island.</p>
-                      <span class="mock-search"><i>mc.kidnap.lol</i><b>Copy IP</b></span>
-                    </div>
-                    <div class="mock-cards">
-                      <span><b>Casino floor</b><i>Table and machine games, all custom-built.</i></span>
-                      <span><b>Player economy</b><i>Earn, trade and bank in-game currency.</i></span>
-                      <span><b>Weekly events</b><i>Tournaments and prize drops on schedule.</i></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="pcard-info">
-                <div class="pcard-top">
-                  <span class="pcard-index">03</span>
-                  <span class="pcard-year">2025 · Design &amp; Backend</span>
-                </div>
-                <h3 class="pcard-title">Gambling Island</h3>
-                <p class="pcard-desc">
-                  Marketing site for Gambling Island, a Minecraft server built around
-                  casino games. Server status, rules, store and a one-click IP copy —
-                  the page players land on before they join.
-                </p>
-                <ul class="pcard-tags">
-                  <li>Node.js</li><li>Server status</li><li>Landing page</li>
-                </ul>
-                <a href="https://mc.kidnap.lol" target="_blank" rel="noopener" class="pcard-visit" aria-describedby="mc-note">
-                  Visit site <span class="visit-arrow">→</span>
-                </a>
-                <p id="mc-note" class="pcard-note">Domain is live; the origin was returning 502 at the time of writing.</p>
-              </div>
-            </article>
-
-            <!-- ── 04 · DISINFECTING ── -->
-            <article class="pcard" id="pcard-3" data-theme="disinfecting">
-              <div class="pcard-visual">
-                <div class="mock" data-accent="#818cf8" data-accent2="#22d3ee" data-bg="#080812">
-                  <div class="mock-bar">
-                    <i></i><i></i><i></i>
-                    <span class="mock-url">disinfecting.kidnap.lol</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-nav">
-                      <span class="mock-brand">Disinfecting</span>
-                      <span class="mock-links"><b>Movies</b><b>Series</b><b>Search</b></span>
-                      <span class="mock-pill">Free</span>
-                    </div>
-                    <div class="mock-hero">
-                      <span class="mock-kicker">Open source</span>
-                      <h4>Watch movies &amp;<br/>series for free</h4>
-                      <p>1080p · No ads · Self-hostable</p>
-                      <span class="mock-btn">▶ Start watching</span>
-                    </div>
-                    <div class="mock-thumbs mock-thumbs-6">
-                      <span></span><span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="pcard-info">
-                <div class="pcard-top">
-                  <span class="pcard-index">04</span>
-                  <span class="pcard-year">2025 · Design &amp; Full-stack</span>
-                </div>
-                <h3 class="pcard-title">Disinfecting</h3>
-                <p class="pcard-desc">
-                  Free streaming platform for movies and TV series. 1080p playback
-                  powered by the VixSrc API with TMDB metadata. Fully open source and
-                  self-hostable in a single container.
-                </p>
-                <ul class="pcard-tags">
-                  <li>TMDB API</li><li>VixSrc</li><li>Docker</li><li>Open source</li>
-                </ul>
-                <a href="https://disinfecting.kidnap.lol" target="_blank" rel="noopener" class="pcard-visit">
-                  Visit site <span class="visit-arrow">→</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- ── 05 · SNIPEX ── -->
-            <article class="pcard" id="pcard-4" data-theme="snipex">
-              <div class="pcard-visual">
-                <div class="mock" data-accent="#60a5fa" data-accent2="#38bdf8" data-bg="#05060f">
-                  <div class="mock-bar">
-                    <i></i><i></i><i></i>
-                    <span class="mock-url">snipex.lol</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="mock-nav">
-                      <span class="mock-brand">SnipeX</span>
-                      <span class="mock-links"><b>Pricing</b><b>API</b><b>Login</b></span>
-                      <span class="mock-pill">Sign in</span>
-                    </div>
-                    <div class="mock-hero">
-                      <span class="mock-kicker">Discord tooling</span>
-                      <h4>Username<br/>availability checker</h4>
-                      <p>Check &amp; snipe rare usernames instantly.</p>
-                      <span class="mock-search"><i>Enter Discord username…</i><b>Check</b></span>
-                    </div>
-                    <div class="mock-cards">
-                      <span><b>Bronze</b><i>€7.99/mo · 500 checks</i></span>
-                      <span class="is-featured"><b>Silver<em>Popular</em></b><i>€19.99/mo · 2.000 checks</i></span>
-                      <span><b>Gold</b><i>€39.99/mo · Unlimited</i></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="pcard-info">
-                <div class="pcard-top">
-                  <span class="pcard-index">05</span>
-                  <span class="pcard-year">2024 · Full-stack</span>
-                </div>
-                <h3 class="pcard-title">SnipeX</h3>
-                <p class="pcard-desc">
-                  Discord username availability checker and sniper with a tiered
-                  subscription model from €7.99 to unlimited. Proxy access,
-                  wordlist uploads and a documented REST API.
-                </p>
-                <ul class="pcard-tags">
-                  <li>Discord API</li><li>SaaS</li><li>Node.js</li><li>Stripe</li>
-                </ul>
-                <a href="https://snipex.lol" target="_blank" rel="noopener" class="pcard-visit">
-                  Visit site <span class="visit-arrow">→</span>
-                </a>
-              </div>
-            </article>
-
-          </div><!-- /stage -->
-
-          <!-- side navigation -->
-          <nav class="proj-sidenav" id="projSideNav" aria-label="Project navigation">
-            <div class="psn-track"><div class="psn-fill" id="psnFill"></div></div>
-            <div class="psn-items">
-              <button class="psn-item" data-i="0"><span class="psn-dot"></span><span class="psn-label">Sponky Squad</span></button>
-              <button class="psn-item" data-i="1"><span class="psn-dot"></span><span class="psn-label">Autopsy</span></button>
-              <button class="psn-item" data-i="2"><span class="psn-dot"></span><span class="psn-label">Gambling Island</span></button>
-              <button class="psn-item" data-i="3"><span class="psn-dot"></span><span class="psn-label">Disinfecting</span></button>
-              <button class="psn-item" data-i="4"><span class="psn-dot"></span><span class="psn-label">SnipeX</span></button>
-            </div>
-          </nav>
-
-          <div class="proj-dots" id="projDots">
-            <button class="pdot" data-i="0" aria-label="Project 1"></button>
-            <button class="pdot" data-i="1" aria-label="Project 2"></button>
-            <button class="pdot" data-i="2" aria-label="Project 3"></button>
-            <button class="pdot" data-i="3" aria-label="Project 4"></button>
-            <button class="pdot" data-i="4" aria-label="Project 5"></button>
-          </div>
-
-        </div><!-- /sticky -->
-      </div><!-- /wrapper -->
-    </section>
-
-    <!-- ═══════════════════════════════
-         ABOUT
-    ═══════════════════════════════ -->
-    <section id="about">
-      <div class="container about-inner">
-
-        <div class="about-head" data-reveal>
-          <p class="eyebrow">About</p>
-          <h2 class="h2">I&rsquo;m Nicoz, a developer who cares about <em>details</em>.</h2>
+    <section class="spot" aria-labelledby="t-spot">
+      <div class="largo">
+        <div class="testa">
+          <h2 id="t-spot" class="titolo" data-it="Spot fatti da zero.">Ads made from nothing.</h2>
+          <p class="testo" data-it="Niente riprese e niente set fotografico: ogni oggetto qui è modellato, illuminato e animato in 3D. I marchi sono inventati, così puoi immaginarci il tuo.">No filming and no photo shoot: every object here is modelled, lit and animated in 3D. The brands are invented, so you can picture yours in their place.</p>
         </div>
-
-        <div class="about-body" data-reveal>
-          <p class="about-lead">
-            I build web experiences that are fast, visually striking and crafted
-            with attention to every pixel. From streaming platforms to SaaS tools,
-            I ship products people actually enjoy using.
-          </p>
-          <p class="about-sub">
-            Most of my work is design and engineering at the same time: I set the
-            visual system, then write the code that runs it — no handoff, no
-            approximation in the middle.
-          </p>
+        <div class="film">
+        <figure class="f-doppio">
+          <video muted loop playsinline preload="none" poster="video/brisa.webp" data-src="video/brisa.mp4" aria-label="Brisa"></video>
+          <figcaption><span><b>Brisa</b><span data-it="Spot per un’aranciata inventata">Product ad for an invented orange soda</span></span><button class="suono" type="button" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9.4 1.4-1.4L20 10.6 22.6 8 24 9.4 21.4 12 24 14.6 22.6 16 20 13.4 17.4 16 16 14.6 18.6 12z"/></svg><svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.5 8.2v7.6a4.4 4.4 0 0 0 0-7.6zM15.5 4v2a6.3 6.3 0 0 1 0 12v2a8.3 8.3 0 0 0 0-16z"/></svg></button></figcaption>
+        </figure>
+        <figure class="f-alto">
+          <video muted loop playsinline preload="none" poster="video/forno.webp" data-src="video/forno.mp4" aria-label="Forno 28"></video>
+          <figcaption><span><b>Forno 28</b><span data-it="Spot verticale per telefono, per una pizzeria inventata">Vertical ad for phones, for an invented pizzeria</span></span><button class="suono" type="button" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9.4 1.4-1.4L20 10.6 22.6 8 24 9.4 21.4 12 24 14.6 22.6 16 20 13.4 17.4 16 16 14.6 18.6 12z"/></svg><svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.5 8.2v7.6a4.4 4.4 0 0 0 0-7.6zM15.5 4v2a6.3 6.3 0 0 1 0 12v2a8.3 8.3 0 0 0 0-16z"/></svg></button></figcaption>
+        </figure>
+        <figure class="">
+          <video muted loop playsinline preload="none" poster="video/notte.webp" data-src="video/notte.mp4" aria-label="Notte"></video>
+          <figcaption><span><b>Notte</b><span data-it="Un profumo inventato">An invented perfume</span></span><button class="suono" type="button" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9.4 1.4-1.4L20 10.6 22.6 8 24 9.4 21.4 12 24 14.6 22.6 16 20 13.4 17.4 16 16 14.6 18.6 12z"/></svg><svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.5 8.2v7.6a4.4 4.4 0 0 0 0-7.6zM15.5 4v2a6.3 6.3 0 0 1 0 12v2a8.3 8.3 0 0 0 0-16z"/></svg></button></figcaption>
+        </figure>
+        <figure class="">
+          <video muted loop playsinline preload="none" poster="video/logo.webp" data-src="video/logo.mp4" aria-label="NICOZ"></video>
+          <figcaption><span><b>NICOZ</b><span data-it="Logo animato">Animated logo</span></span><button class="suono" type="button" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9.4 1.4-1.4L20 10.6 22.6 8 24 9.4 21.4 12 24 14.6 22.6 16 20 13.4 17.4 16 16 14.6 18.6 12z"/></svg><svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.5 8.2v7.6a4.4 4.4 0 0 0 0-7.6zM15.5 4v2a6.3 6.3 0 0 1 0 12v2a8.3 8.3 0 0 0 0-16z"/></svg></button></figcaption>
+        </figure>
+        <figure class="">
+          <video muted loop playsinline preload="none" poster="video/prodotto.webp" data-src="video/prodotto.mp4" aria-label="Camera"></video>
+          <figcaption><span><b>Camera</b><span data-it="Come è fatto un prodotto">How a product is made</span></span></figcaption>
+        </figure>
+        <figure class="">
+          <video muted loop playsinline preload="none" poster="video/video.webp" data-src="video/video.mp4" aria-label="Explainer"></video>
+          <figcaption><span><b>Explainer</b><span data-it="Una scena per un breve video che spiega">A scene for a short explainer video</span></span></figcaption>
+        </figure>
+        <figure class="">
+          <video muted loop playsinline preload="none" poster="video/social.webp" data-src="video/social.mp4" aria-label="Social"></video>
+          <figcaption><span><b>Social</b><span data-it="Una clip per i social">A clip for social media</span></span></figcaption>
+        </figure>
         </div>
-
-        <div class="services" data-reveal>
-          <article class="service">
-            <span class="service-n">01</span>
-            <h3>Product &amp; UI design</h3>
-            <p>Design systems, typography, layout and interaction detail — delivered as a working spec, not a static file.</p>
-          </article>
-          <article class="service">
-            <span class="service-n">02</span>
-            <h3>Frontend engineering</h3>
-            <p>Hand-written HTML, CSS and JavaScript. Fast, accessible and maintainable, with no framework unless it earns its place.</p>
-          </article>
-          <article class="service">
-            <span class="service-n">03</span>
-            <h3>3D &amp; motion</h3>
-            <p>Three.js scenes, WebGL shaders and scroll-driven GSAP timelines that support the story instead of slowing the page down.</p>
-          </article>
-        </div>
-
-        <div class="skills-grid" data-reveal>
-          <div class="skill-group">
-            <h4>Frontend</h4>
-            <div class="skill-chips"><span>HTML/CSS</span><span>JavaScript</span><span>TypeScript</span><span>Three.js</span><span>GSAP</span></div>
-          </div>
-          <div class="skill-group">
-            <h4>Backend</h4>
-            <div class="skill-chips"><span>Node.js</span><span>REST APIs</span><span>Discord.js</span><span>SQLite</span></div>
-          </div>
-          <div class="skill-group">
-            <h4>Tools</h4>
-            <div class="skill-chips"><span>Git</span><span>Figma</span><span>Docker</span><span>GitHub Actions</span></div>
-          </div>
-        </div>
-
-        <dl class="about-stats" data-reveal>
-          <div><dt class="astat-n" data-count="5" data-suffix="">0</dt><dd>Projects live</dd></div>
-          <div><dt class="astat-n" data-count="100" data-suffix="%">0%</dt><dd>Custom code</dd></div>
-          <div><dt class="astat-n">∞</dt><dd>Passion</dd></div>
-        </dl>
-
       </div>
     </section>
 
-    <!-- ═══════════════════════════════
-         CONTACT
-    ═══════════════════════════════ -->
-    <section id="contact">
-      <div class="container contact-inner">
-        <p class="eyebrow">Get in touch</p>
-        <h2 class="h2 contact-title">Let&rsquo;s build<br/>something <em>great</em>.</h2>
-        <p class="contact-sub">Have a project in mind? Pick whichever channel suits you.</p>
+    <section class="lavori" id="projects" aria-labelledby="t-lav">
+      <div class="largo">
+        <div class="testa">
+          <h2 id="t-lav" class="titolo" data-it="Aprili e provali.">Open them, try them.</h2>
+          <p class="testo" data-it="Ogni lavoro si apre in una nuova scheda e funziona davvero. Alcuni sono siti online, altri sono app mie, altri ancora sono proposte fatte per mostrare come potrebbe essere un sito.">Every work opens in a new tab and really runs. Some are live sites, some are my own apps, and some are proposals I made to show how a site could look.</p>
+        </div>
+        <div class="filtri" id="filtri" role="group" aria-label="Filter">
+          <button type="button" data-f="" aria-pressed="true" data-it="Tutti">All</button>
+          <button type="button" data-f="live" aria-pressed="false" data-it="Siti online">Live sites</button>
+          <button type="button" data-f="app" aria-pressed="false" data-it="App e giochi">Apps and games</button>
+          <button type="button" data-f="prop" aria-pressed="false" data-it="Proposte">Proposals</button>
+        </div>
+        <div class="muro" id="muro">
+        <article class="lav grande" data-g="live" style="--c:#1746ff;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://asdmantegazzarogorotto.it/" target="_blank" rel="noopener">ASD Mantegazza</a></h3>
+            <p data-it="Una squadra di pallavolo di Rogorotto, vicino a Milano. Il sito fa il conto alla rovescia per la prossima partita e tiene insieme calendario, risultati e classifica.">A volleyball team from Rogorotto, near Milan. The site counts down to the next match and keeps calendar, results and league table in one place.</p>
+            <p class="stato vivo" data-it="Online adesso">Online now</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/asd.webp" alt="" loading="lazy" width="1440" height="900" /><img class="tel" src="img/lavori/asd-m.webp" alt="" loading="lazy" width="480" height="1039" /></div>
+        </article>
+        <article class="lav grande" data-g="live" style="--c:#ff4b2b;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/sponky-squad/" target="_blank" rel="noopener">Sponky Squad</a></h3>
+            <p data-it="Una community di motociclisti con tessera digitale gratuita, sconti dei partner ed eventi. Nella pagina ci entri in moto: la scena 3D si muove mentre scorri.">A motorcycle community with a free digital card, partner discounts and events. You ride into the page: the 3D scene moves as you scroll.</p>
+            <p class="stato vivo" data-it="Online adesso">Online now</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/sponky.webp" alt="" loading="lazy" width="1440" height="900" /><img class="tel" src="img/lavori/sponky-m.webp" alt="" loading="lazy" width="480" height="1039" /></div>
+        </article>
+        <article class="lav grande" data-g="live" style="--c:#0f1b3d;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carlhost.com/" target="_blank" rel="noopener">CarlHost</a></h3>
+            <p data-it="La mia azienda di hosting: VPS, server dedicati e server di gioco a Francoforte. Seguo io il sito, il negozio e l’assistenza.">My own hosting company: VPS, dedicated servers and game servers in Frankfurt. I look after the site, the shop and the support.</p>
+            <p class="stato vivo" data-it="Online adesso">Online now</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/carlhost.webp" alt="" loading="lazy" width="1440" height="900" /></div>
+        </article>
+        <article class="lav grande" data-g="app" style="--c:#6fe0d2;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/atlantis-lost-depths/" target="_blank" rel="noopener">Atlantis: Lost Depths</a></h3>
+            <p data-it="Un’avventura sottomarina che sto costruendo, con la sua pagina di presentazione.">An underwater adventure I am building, with its own presentation page.</p>
+            <p class="stato" data-it="Gioco in sviluppo">Game in development</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/atlantis.webp" alt="" loading="lazy" width="1440" height="900" /><img class="tel" src="img/lavori/atlantis-m.webp" alt="" loading="lazy" width="480" height="1039" /></div>
+        </article>
+        <article class="lav medio" data-g="app" style="--c:#6a3df0;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/indovina-tutto/" target="_blank" rel="noopener">Indovina Tutto</a></h3>
+            <p data-it="Un quiz su bandiere, capitali, loghi e geografia. Non serve un account e funziona anche offline.">A quiz on flags, capitals, logos and geography. No account needed, and it also works offline.</p>
+            <p class="stato" data-it="Progetto mio, si usa gratis">My own project, free to use</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/indovina.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="app" style="--c:#ffc400;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/carlarcade/" target="_blank" rel="noopener">Carlarcade</a></h3>
+            <p data-it="La casa delle mie app: quiz per la patente, un gioco di cultura generale e lo scambio di competenze.">The home of my apps: driving-test practice, a quiz and a skill exchange.</p>
+            <p class="stato" data-it="Progetto mio, si usa gratis">My own project, free to use</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/arcade.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="app" style="--c:#5fe0b0;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/baratto-skill/" target="_blank" rel="noopener">Baratto Skill</a></h3>
+            <p data-it="Un’ora di inglese in cambio di un’ora di aiuto con il computer. Senza soldi.">Swap an hour of English for an hour of computer help. No money involved.</p>
+            <p class="stato" data-it="Progetto mio, si usa gratis">My own project, free to use</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/baratto.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="app" style="--c:#ff8a6b;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/disdici/" target="_blank" rel="noopener">Disdici</a></h3>
+            <p data-it="Mostra quanto spendi in abbonamenti e ti aiuta a disdire quelli che non usi.">Shows what your subscriptions cost and helps you cancel the ones you don’t use.</p>
+            <p class="stato" data-it="Progetto mio, si usa gratis">My own project, free to use</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/disdici.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="app" style="--c:#7fd6ff;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/svuotafrigo/" target="_blank" rel="noopener">Svuotafrigo</a></h3>
+            <p data-it="Dici cosa hai in frigo e ti propone cosa cucinare prima che scada.">Tell it what is in the fridge and it suggests what to cook before it expires.</p>
+            <p class="stato" data-it="Progetto mio, si usa gratis">My own project, free to use</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/frigo.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="prop" style="--c:#ffd08a;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/milano-psicomotricita/" target="_blank" rel="noopener">Milano Psicomotricità</a></h3>
+            <p data-it="Un sito calmo e caldo per un centro di terapie per bambini a Milano.">A calm, warm site for a children’s therapy centre in Milan.</p>
+            <p class="stato" data-it="Proposta di restyling, non è il sito ufficiale">Redesign proposal, not the official site</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/psico.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="prop" style="--c:#ff4b2b;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/deejay-redesign-concept/" target="_blank" rel="noopener">Radio Deejay</a></h3>
+            <p data-it="Una radio che si sintonizza trascinando la manopola, con palinsesto dal vivo e un player che ti segue.">A radio you tune by dragging the dial, with a live schedule and a player that follows you.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/deejay.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#bfe3ff;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/imparole/" target="_blank" rel="noopener">Imparole</a></h3>
+            <p data-it="Un centro di logopedia spiegato ai genitori con parole semplici.">A speech therapy centre, explained to parents in plain words.</p>
+            <p class="stato" data-it="Proposta di restyling, non è il sito ufficiale">Redesign proposal, not the official site</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/imparole.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#ffc9d8;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/sferruzzamente/" target="_blank" rel="noopener">Sferruzzamente</a></h3>
+            <p data-it="Gruppi di maglia a Milano, con il conto alla rovescia per il prossimo incontro.">Knitting groups in Milan, with a countdown to the next meeting.</p>
+            <p class="stato" data-it="Proposta di restyling, non è il sito ufficiale">Redesign proposal, not the official site</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/sferruzza.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#0b7a63;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/jpius-website/" target="_blank" rel="noopener">J+S</a></h3>
+            <p data-it="Uno studio di progettazione disegnato con sottili linee 3D.">An engineering studio drawn in thin 3D lines.</p>
+            <p class="stato" data-it="Proposta di restyling, non è il sito ufficiale">Redesign proposal, not the official site</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/jpius.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#c8f000;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://backinbusinesss.github.io/abmedica-website/" target="_blank" rel="noopener">AB Medica</a></h3>
+            <p data-it="La tecnologia medica presentata senza paroloni.">Medical technology presented without the jargon.</p>
+            <p class="stato" data-it="Proposta di restyling, non è il sito ufficiale">Redesign proposal, not the official site</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/abmedica.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#0b6a8a;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-acquapazza/" target="_blank" rel="noopener">Acqua Pazza</a></h3>
+            <p data-it="Un ristorante di pesce con la prenotazione a un tocco.">A seafood restaurant with booking one tap away.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/acquapazza.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#8a1f1a;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-fujiyama/" target="_blank" rel="noopener">Fujiyama</a></h3>
+            <p data-it="Un ristorante giapponese di Monza che mette fame.">A Japanese restaurant in Monza that makes you hungry.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/fujiyama.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="prop" style="--c:#ff7fb2;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-mojitobeach/" target="_blank" rel="noopener">Mojito Beach</a></h3>
+            <p data-it="Spiaggia di giorno, festa di notte: un beach club a Riccione.">Beach by day, party by night: a beach club in Riccione.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/mojito.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="prop" style="--c:#cfd6ea;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-lodauto/" target="_blank" rel="noopener">Lodauto</a></h3>
+            <p data-it="Una concessionaria raccontata da un orologio 3D, perché l’assistenza è questione di tempo.">A car dealer told through a 3D watch, because service runs on time.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/lodauto.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#1f5a3c;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-niwa/" target="_blank" rel="noopener">Niwa</a></h3>
+            <p data-it="Un ristorante giapponese alle porte di Milano.">A Japanese restaurant near Milan.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/niwa.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#1d2c5c;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-netjets/" target="_blank" rel="noopener">NetJets</a></h3>
+            <p data-it="Un volo in 3D sopra le nuvole, dall’alba alla notte.">A 3D flight from sunrise to night, over the clouds.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/netjets.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav" data-g="prop" style="--c:#1746ff;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/shynemc-demo/" target="_blank" rel="noopener">ShyneMC</a></h3>
+            <p data-it="Il sito di un server Minecraft, colorato come il gioco.">The site of a Minecraft server, as bright as the game.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/shynemc.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="prop" style="--c:#ffc400;--t:#0f1b3d">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-gruppoge/" target="_blank" rel="noopener">Gruppo GE</a></h3>
+            <p data-it="Auto e moto in Liguria, con tutte le sedi in una pagina.">Cars and motorbikes in Liguria, with every showroom on one page.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/gruppoge.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        <article class="lav medio" data-g="prop" style="--c:#7a3b1e;--t:#fff">
+          <div class="lav-dire">
+            <h3><a href="https://carl-opensource.github.io/demo-feudosantommaso/" target="_blank" rel="noopener">Feudo San Tommaso</a></h3>
+            <p data-it="Un agriturismo siciliano per matrimoni e pranzi senza fretta.">A Sicilian farmhouse for weddings and slow lunches.</p>
+            <p class="stato" data-it="Concept non ufficiale, non commissionato">Unofficial concept, not commissioned</p>
+          </div>
+          <div class="vetrina"><img src="img/lavori/feudo.webp" alt="" loading="lazy" width="1120" height="700" /></div>
+        </article>
+        </div>
+        <div class="piu">
+          <p class="nota" data-it="Proposte e concept sono una mia iniziativa. Nomi e loghi appartengono ai rispettivi proprietari, che non li hanno commissionati né approvati.">Proposals and concepts are my own initiative. The names and logos in them belong to their owners, who did not commission or approve them.</p>
+          <a href="demo" class="btn btn-ghost" data-it="Prova le demo interattive">Try the interactive demos</a>
+        </div>
+      </div>
+    </section>
 
-        <ul class="social-list">
-          <li>
-            <a class="social" href="https://t.me/creditate" target="_blank" rel="noopener">
-              <span class="social-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
-              </span>
-              <span class="social-text"><b>Telegram</b><i>@creditate</i></span>
-              <span class="social-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="social" href="https://github.com/backinbusinesss" target="_blank" rel="noopener">
-              <span class="social-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              </span>
-              <span class="social-text"><b>GitHub</b><i>@backinbusinesss</i></span>
-              <span class="social-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="social" href="https://discord.com/users/1417869399423062197" target="_blank" rel="noopener">
-              <span class="social-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
-              </span>
-              <span class="social-text"><b>Discord</b><i>@ragefuck</i></span>
-              <span class="social-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="social" href="https://wa.me/18734741519" target="_blank" rel="noopener">
-              <span class="social-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              </span>
-              <span class="social-text"><b>WhatsApp Business</b><i>+1 (873) 474-1519</i></span>
-              <span class="social-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
+    <section class="servizi" aria-labelledby="t-serv">
+      <div class="largo">
+        <div class="testa">
+          <h2 id="t-serv" class="titolo" data-it="Cosa posso fare per te">What I can make for you</h2>
+        </div>
+        <ul class="righe">
+          <li><a href="catalogo" style="--c:#1746ff;--t:#fff"><b data-it="Siti web">Websites</b><span data-it="Da una pagina sola al negozio online, anche in 3D">From one page to a shop, with or without 3D</span><i data-it="Vedi i prezzi">See prices</i></a></li>
+          <li><a href="catalogo" style="--c:#00a37a;--t:#0f1b3d"><b data-it="App e bot">Apps and bots</b><span data-it="App web, bot per Telegram e Discord">Web apps, Telegram and Discord bots</span><i data-it="Vedi i prezzi">See prices</i></a></li>
+          <li><a href="#contact" style="--c:#ffc400;--t:#0f1b3d"><b data-it="Animazione 3D">3D animation</b><span data-it="Il tuo prodotto o il tuo logo, modellato e animato">Your product or logo, modelled and animated</span><i data-it="Su richiesta">On request</i></a></li>
+          <li><a href="#contact" style="--c:#ff7fb2;--t:#0f1b3d"><b data-it="Spot e clip social">Ads and social clips</b><span data-it="Video brevi, orizzontali o fatti per il telefono">Short videos, horizontal or made for phones</span><i data-it="Su richiesta">On request</i></a></li>
+          <li><a href="#contact" style="--c:#ff4b2b;--t:#0f1b3d"><b data-it="Riparazioni e traslochi">Repairs and moves</b><span data-it="Siti lenti, rotti o su un hosting sbagliato rimessi a posto">Slow, broken or badly hosted sites put right</span><i data-it="Su richiesta">On request</i></a></li>
         </ul>
-
-        <p class="contact-alt">
-          Prefer email? <a href="mailto:info@nicozdev.online">info@nicozdev.online</a>
-        </p>
-        <p class="contact-alt" id="contact-pec">
-          Official communications (contracts, legal documents)?
-          <a href="mailto:help@pec.nicozdev.shop">help@pec.nicozdev.shop</a>
-        </p>
       </div>
+    </section>
 
-      <div class="contact-bg-text" aria-hidden="true">NICOZ</div>
+    <section class="chi" id="about">
+      <div class="largo">
+        <h2 class="chi-grande" data-it="Sono Nicoz. Gestisco CarlHost, un’azienda di hosting, e faccio i siti, le app e i video che vedi qui. Uso strumenti di intelligenza artificiale per una parte del lavoro e controllo tutto io.">I’m Nicoz. I run CarlHost, a hosting company, and I make the sites, apps and videos you see here. I use modern AI tools for part of the work, and I check everything myself.</h2>
+        <ol class="passi">
+          <li><b data-it="Mi scrivi">You write to me</b><span data-it="Bastano poche righe: cosa fai e cosa ti serve. Si fa tutto per iscritto, senza telefonate.">A few lines are enough: what you do and what you need. Everything happens in writing, with no calls.</span></li>
+          <li><b data-it="Lo vedi subito">You see it early</b><span data-it="Ti mando una prima versione da aprire e provare, poi la sistemiamo insieme.">I send you a first version you can open and try, then we adjust it together.</span></li>
+          <li><b data-it="Va online">It goes online</b><span data-it="Lo pubblico e ti consegno i file, così il lavoro resta tuo.">I publish it and hand over the files, so the work stays yours.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="scrivi" id="contact">
+      <div class="largo">
+        <h2 class="titolo" data-it="Scrivimi">Write to me</h2>
+        <p class="testo" data-it="Raccontami cosa hai in mente, in italiano o in inglese. Scegli il canale che preferisci.">Tell me what you have in mind, in English or Italian. Pick whichever channel suits you.</p>
+        <ul class="vie">
+          <li><a href="mailto:info@nicozdev.online"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.500 4h17A1.5 1.5 0 0 1 22 5.500v.6l-10 6.200L2 6.100z"/><path d="m2 8.500 10 6.200 10-6.200v10a1.500 1.500 0 0 1-1.500 1.500h-17A1.500 1.500 0 0 1 2 18.500z"/></svg><span><b>Email</b>info@nicozdev.online</span></a></li>
+          <li><a href="https://wa.me/18734741519" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span><b>WhatsApp</b>+1 (873) 474-1519</span></a></li>
+          <li><a href="https://t.me/creditate" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg><span><b>Telegram</b>@creditate</span></a></li>
+          <li><a href="https://discord.com/users/1417869399423062197" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span><b>Discord</b>@ragefuck</span></a></li>
+        </ul>
+        <p class="pec"><span data-it="Contratti e documenti legali:">Contracts and legal documents:</span> <a href="mailto:help@pec.nicozdev.shop">help@pec.nicozdev.shop</a></p>
+      </div>
     </section>
 
   </main>
 
-  <!-- ═══════════════════════════════
-       FOOTER
-  ═══════════════════════════════ -->
   <footer id="footer">
     <div class="container footer-grid">
 
       <div class="footer-brand">
-        <a href="#hero" class="nav-logo" aria-label="Nicoz — back to top">
+        <a href="#main" class="nav-logo" aria-label="Nicoz — back to top">
           <span class="nav-logo-mark">NZ</span>
           <span class="nav-logo-word">Nicoz</span>
         </a>
-        <p class="footer-tag">Independent web developer &amp; designer. Design and code, same pair of hands.</p>
+        <p class="footer-tag">Websites, apps and 3D ads. Design and code, same pair of hands.</p>
       </div>
 
       <nav class="footer-col" aria-label="Footer sitemap">
@@ -686,11 +500,9 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="js/three-bg.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/fab.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/lettere.js"></script>
+  <script defer src="js/home.js"></script>
 </body>
 </html>
