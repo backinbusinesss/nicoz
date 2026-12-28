@@ -65,11 +65,13 @@
     '#footer [aria-label="Footer sitemap"] a:nth-of-type(3)': S(['Build your idea', 'Realizza la tua idea']),
     '#footer [aria-label="Footer sitemap"] a:nth-of-type(4)': S(['Contact', 'Contatti']),
     '#footer [aria-label="Footer social"] h4': S(['Social', 'Social']),
-    '#footer [aria-label="Footer legal"] h4': S(['Legale', 'Legale']),
-    '#footer [aria-label="Footer legal"] a:nth-of-type(1)': S(['Termini e Condizioni', 'Termini e Condizioni']),
+    '#footer [aria-label="Footer legal"] h4': S(['Legal', 'Legale']),
+    '#footer [aria-label="Footer legal"] a:nth-of-type(1)': S(['Terms &amp; Conditions', 'Termini e Condizioni']),
     '#footer [aria-label="Footer legal"] a:nth-of-type(2)': S(['Cookie Policy', 'Cookie Policy']),
-    '#footer [aria-label="Footer legal"] a:nth-of-type(3)': S(['Preferenze di Privacy', 'Preferenze di Privacy']),
-    '#footer .footer-legal a[data-open-consent]': S(['Preferenze di privacy', 'Preferenze di privacy'])
+    '#footer [aria-label="Footer legal"] a:nth-of-type(3)': S(['Privacy preferences', 'Preferenze di privacy']),
+    '#footer .footer-legal a[href="termini"]': S(['Terms &amp; Conditions', 'Termini e Condizioni']),
+    '#footer .footer-legal .vat-label': S(['VAT no.', 'P.IVA']),
+    '#footer .footer-legal a[data-open-consent]': S(['Privacy preferences', 'Preferenze di privacy'])
 
     ,/* consent banner */
     '#consent-title': S(['Cookie &amp; privacy', 'Cookie &amp; privacy']),
