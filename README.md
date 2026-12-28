@@ -7,7 +7,7 @@ Static site (HTML/CSS/JS) published on GitHub Pages:
 
 | File            | What it is                                                       |
 |-----------------|------------------------------------------------------------------|
-| `index.html`    | Portfolio (home): 3D letters, 3D ads, 24 works, services, contact |
+| `index.html`    | Portfolio (home): 3D letters, 3D ads, 23 works, services, contact |
 | `catalogo.html` | Services catalog: 12 products (4 categories: Website / Discord / Telegram / App) + 5 bundles, rendered from JSON |
 | `build.html`    | "Build your idea" — 3-step request wizard                        |
 | `termini.html`  | Terms & conditions                                               |
