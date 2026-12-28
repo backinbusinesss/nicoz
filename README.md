@@ -53,10 +53,9 @@ Stored in `products.json` under `contact`:
 
 ```json
 "contact": {
-  "email": "info@nicozdev.online",
-  "pec": "help@pec.nicozdev.shop",
-  "whatsapp": "18734741519",
-  "whatsappDisplay": "+1 (873) 474-1519"
+  "email": "admin@carlhost.com",
+  "whatsapp": "393896609920",
+  "whatsappDisplay": "+39 389 660 9920"
 }
 ```
 
@@ -65,9 +64,8 @@ it is what powers all `wa.me` links. The display version is used in text.
 
 `email` is the public address (quotes, info, support) and the destination of
 the wizard form on `build` — the filled form is POSTed to
-`https://formsubmit.co/info@nicozdev.online`, so it lands in the inbox
-automatically. `pec` is the certified address (contracts, formal documents)
-and is shown in the footer, in the contact section and in the legal pages.
+`https://formsubmit.co/admin@carlhost.com`, so it lands in the inbox
+automatically.
 
 ## WhatsApp Business catalog export
 

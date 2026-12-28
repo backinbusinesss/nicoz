@@ -69,7 +69,6 @@
     '#footer [aria-label="Footer legal"] a:nth-of-type(1)': S(['Termini e Condizioni', 'Termini e Condizioni']),
     '#footer [aria-label="Footer legal"] a:nth-of-type(2)': S(['Cookie Policy', 'Cookie Policy']),
     '#footer [aria-label="Footer legal"] a:nth-of-type(3)': S(['Preferenze di Privacy', 'Preferenze di Privacy']),
-    '#footer [aria-label="Footer legal"] a:nth-of-type(4)': S(['PEC &mdash; help@pec.nicozdev.shop', 'PEC &mdash; help@pec.nicozdev.shop']),
     '#footer .footer-legal a[data-open-consent]': S(['Preferenze di privacy', 'Preferenze di privacy'])
 
     ,/* consent banner */
@@ -168,8 +167,8 @@
       '.c-cta .btn-solid span': S(['Build your idea', 'Realizza la tua idea']),
       '.c-cta .btn-ghost': S(['WhatsApp', 'WhatsApp'],
         undefined,
-        ['https://wa.me/18734741519?text=Hi%20Nicoz!%20I%20have%20a%20project%20in%20mind.',
-         'https://wa.me/18734741519?text=Ciao%20Nicoz!%20Ho%20un%20progetto%20in%20mente.'])
+        ['https://wa.me/393896609920?text=Hi%20Nicoz!%20I%20have%20a%20project%20in%20mind.',
+         'https://wa.me/393896609920?text=Ciao%20Nicoz!%20Ho%20un%20progetto%20in%20mente.'])
     },
 
     build: {
@@ -247,28 +246,24 @@
 
       '#step-success h2': S(['Your request is ready.', 'La tua richiesta è pronta.']),
       '#step-success .wiz-success > p': S([
-        'One tap sends the request to info@nicozdev.online with your ' +
+        'One tap sends the request to admin@carlhost.com with your ' +
         'products, details and contact info already filled in — you can ' +
         'also open it on WhatsApp and edit the message before sending.',
-        'Un tap invia la richiesta a info@nicozdev.online con prodotti, ' +
+        'Un tap invia la richiesta a admin@carlhost.com con prodotti, ' +
         'dettagli e contatti già compilati — puoi anche aprirla su WhatsApp ' +
         'e modificare il messaggio prima di inviarlo.']),
       '#ws-wa span': S(['Open WhatsApp', 'Apri WhatsApp']),
-      '#ws-mail span': S(['Send to info@nicozdev.online', 'Invia a info@nicozdev.online']),
+      '#ws-mail span': S(['Send to admin@carlhost.com', 'Invia a admin@carlhost.com']),
       '#wiz-sent': S([
-        '<span>✓</span> Request sent to info@nicozdev.online — I&rsquo;ll get back to you soon.',
-        '<span>✓</span> Richiesta inviata a info@nicozdev.online — ti rispondo al pi&ugrave; presto.']),
+        '<span>✓</span> Request sent to admin@carlhost.com — I&rsquo;ll get back to you soon.',
+        '<span>✓</span> Richiesta inviata a admin@carlhost.com — ti rispondo al pi&ugrave; presto.']),
       '.ws-note': S([
         'Tip: keep the reference number — quote it in any follow-up. ' +
         'The form above is also sent to ' +
-        '<a href="mailto:info@nicozdev.online" style="color: var(--mint);">info@nicozdev.online</a>. ' +
-        'For contracts and formal documents use the PEC ' +
-        '<a href="mailto:help@pec.nicozdev.shop" style="color: var(--mint);">help@pec.nicozdev.shop</a>.',
+        '<a href="mailto:admin@carlhost.com" style="color: var(--mint);">admin@carlhost.com</a>.',
         'Consiglio: conserva il numero di riferimento — citalo in ogni follow-up. ' +
         'Il modulo sopra viene inviato anche a ' +
-        '<a href="mailto:info@nicozdev.online" style="color: var(--mint);">info@nicozdev.online</a>. ' +
-        'Per contratti e documenti formali usa la PEC ' +
-        '<a href="mailto:help@pec.nicozdev.shop" style="color: var(--mint);">help@pec.nicozdev.shop</a>.'])
+        '<a href="mailto:admin@carlhost.com" style="color: var(--mint);">admin@carlhost.com</a>.'])
     },
 
     demo: {

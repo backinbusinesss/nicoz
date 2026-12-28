@@ -17,10 +17,9 @@
   const pick     = (en, it) => (lang() === 'it' ? it : en);
 
   const DEFAULT_CONTACT = {
-    email: 'info@nicozdev.online',
-    pec: 'help@pec.nicozdev.shop',
-    whatsapp: '18734741519',
-    whatsappDisplay: '+1 (873) 474-1519'
+    email: 'admin@carlhost.com',
+    whatsapp: '393896609920',
+    whatsappDisplay: '+39 389 660 9920'
   };
 
   const CATEGORY_LABELS = {

@@ -4,10 +4,9 @@
   "currency": "$",
   "categories": ["website", "discord", "telegram", "app"],
   "contact": {
-    "email": "info@nicozdev.online",
-    "pec": "help@pec.nicozdev.shop",
-    "whatsapp": "18734741519",
-    "whatsappDisplay": "+1 (873) 474-1519"
+    "email": "admin@carlhost.com",
+    "whatsapp": "393896609920",
+    "whatsappDisplay": "+39 389 660 9920"
   },
   "_note": "Single source of truth for the Nicoz services catalog: the catalog page, the wizard and the live demos all read this file. `category` drives the catalog filter tabs (website / discord / telegram / app). The optional `demo: true` flag links a product to its interactive demo on demo.html (js/demos.js registry) and adds the 'Live demo' button on the catalog card. The optional `it` block per product overrides name/tagline/description/includes/upsell on the Italian site; missing `it` fields fall back to English. Prices live here only.",
   "products": [

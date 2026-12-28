@@ -35,7 +35,7 @@
   };
 
   /* ── data ─────────────────────────────────────────────── */
-  let contact  = { email: 'info@nicozdev.online', pec: 'help@pec.nicozdev.shop', whatsapp: '18734741519' };
+  let contact  = { email: 'admin@carlhost.com', whatsapp: '393896609920' };
   let products = [];
   let ready    = false;
 

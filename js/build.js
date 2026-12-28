@@ -18,10 +18,9 @@
   const API_BASE = ''; // e.g. "https://nicoz-api.vercel.app" — future backend
 
   const DEFAULT_CONTACT = {
-    email: 'info@nicozdev.online',
-    pec: 'help@pec.nicozdev.shop',
-    whatsapp: '18734741519',
-    whatsappDisplay: '+1 (873) 474-1519'
+    email: 'admin@carlhost.com',
+    whatsapp: '393896609920',
+    whatsappDisplay: '+39 389 660 9920'
   };
 
   const DRAFT_KEY = 'nicoz-idea-draft-v1';
@@ -464,7 +463,7 @@
     $('#ws-ref').textContent = ref;
     $('#ws-wa').href = waHref;
 
-    /* the filled form is delivered to info@nicozdev.online */
+    /* the filled form is delivered to admin@carlhost.com */
     const mailSubject = pick(T.mailSub.en, T.mailSub.it) + ' ' + ref;
     const setVal = (sel, val) => { const el = $(sel); if (el) el.value = val; };
     setVal('#ws-mail-subject', mailSubject);
