@@ -465,6 +465,9 @@ body.menu-open .nav-panel { opacity: 1; visibility: visible; }
   color: var(--dimmed);
 }
 
+/* English and Italian live in the same page: only the active language is shown */
+html[lang="en"] .legal-main [lang="it"],
+html[lang="it"] .legal-main [lang="en"] { display: none; }
 .legal-body {
   max-width: 760px;
   padding-inline: var(--pad-x);
@@ -496,6 +499,7 @@ body.menu-open .nav-panel { opacity: 1; visibility: visible; }
   transition: border-color .25s;
 }
 .legal-body a:hover { border-color: currentColor; }
+.legal-body a.btn { color: var(--btn-fg, var(--white)); }
 .legal-body strong { color: var(--white); font-weight: 600; }
 .legal-body code {
   font-family: var(--font-m); font-size: .85em;

@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updated": "2026-10-19",
+  "updated": "2026-12-28",
   "currency": "$",
   "categories": ["website", "discord", "telegram", "app"],
   "contact": {
@@ -8,7 +8,7 @@
     "whatsapp": "393896609920",
     "whatsappDisplay": "+39 389 660 9920"
   },
-  "_note": "Single source of truth for the Nicoz services catalog: the catalog page, the wizard and the live demos all read this file. `category` drives the catalog filter tabs (website / discord / telegram / app). The optional `demo: true` flag links a product to its interactive demo on demo.html (js/demos.js registry) and adds the 'Live demo' button on the catalog card. The optional `it` block per product overrides name/tagline/description/includes/upsell on the Italian site; missing `it` fields fall back to English. Prices live here only.",
+  "_note": "Single source of truth for the Nicoz services catalog: the catalog page, the wizard and the live demos all read this file. `category` drives the catalog filter tabs (website / discord / telegram / app). The optional `demo: true` flag links a product to its interactive demo on demo.html (js/demos.js registry) and adds the 'Live demo' button on the catalog card. The optional `it` block per product overrides name/delivery/tagline/description/includes/upsell on the Italian site; missing `it` fields fall back to English. Prices live here only.",
   "products": [
     {
       "id": "p01",
@@ -29,14 +29,15 @@
         "2 revision rounds"
       ],
       "it": {
-        "name": "One-Page Landing",
+        "name": "Landing Page",
+        "delivery": "3–5 giorni",
         "tagline": "Una singola pagina orientata alla conversione per prodotto, evento o campagna",
-        "description": "Una pagina netta costruita attorno a un solo obiettivo: spiegare l'offerta e spingere il visitatore ad agire. Layout su misura, mobile-first, CTA WhatsApp integrata.",
+        "description": "Una pagina netta costruita attorno a un solo obiettivo: spiegare l'offerta e spingere il visitatore ad agire. Impaginazione su misura, pensata prima per il telefono, con pulsante WhatsApp integrato.",
         "includes": [
-          "Design custom, niente template",
+          "Grafica su misura, niente modelli pronti",
           "Singola pagina, fino a 6 sezioni",
-          "CTA WhatsApp o form",
-          "Deploy incluso",
+          "Pulsante WhatsApp o modulo",
+          "Pubblicazione online inclusa",
           "2 giri di revisioni"
         ]
       },
@@ -65,14 +66,15 @@
       "upsell": "+$30 for every extra page (up to 6 total)",
       "it": {
         "name": "Sito Statico",
+        "delivery": "5–7 giorni",
         "tagline": "Un sito statico veloce e su misura, con più pagine, pronto SEO, perfetto su ogni dispositivo",
-        "description": "Un sito statico completo costruito da zero: caricamento rapido, codice pulito e un design che rispetta il tuo brand. Ideale per attività, menù, portfolio e presentazioni.",
+        "description": "Un sito statico completo costruito da zero: caricamento rapido, codice pulito e una grafica fedele al tuo marchio. Ideale per attività, menù, portfolio e presentazioni.",
         "includes": [
           "Fino a 3 pagine",
-          "Design responsive mobile-first",
-          "SEO di base (titoli, descrizioni, sitemap)",
-          "Form di contatto o bottone WhatsApp",
-          "Deploy gratuito",
+          "Grafica adatta a ogni schermo, dal telefono in su",
+          "SEO di base (titoli, descrizioni, mappa del sito)",
+          "Modulo di contatto o pulsante WhatsApp",
+          "Pubblicazione online gratuita",
           "2 giri di revisioni"
         ],
         "upsell": "+$30 per ogni pagina extra (fino a 6 in totale)"
@@ -99,14 +101,15 @@
         "Reusable for development later"
       ],
       "it": {
-        "name": "Design Personalizzato (UI/UX)",
-        "tagline": "La grafica completa del tuo sito prima di una riga di codice: layout, tipografia e colori definiti insieme",
-        "description": "Il design visivo del tuo sito o della tua pagina, consegnato come mockup ad alta fedeltà per desktop e mobile. Vedi esattamente come sarà prima che parta lo sviluppo.",
+        "name": "Grafica su Misura (UI/UX)",
+        "delivery": "4–6 giorni",
+        "tagline": "La grafica completa del tuo sito prima di una riga di codice: impaginazione, caratteri e colori definiti insieme",
+        "description": "La grafica del tuo sito o della tua pagina, consegnata come bozza ad alta fedeltà per computer e telefono. Vedi esattamente come sarà prima che parta lo sviluppo.",
         "includes": [
-          "Mockup desktop + mobile",
-          "Layout, tipografia e sistema di colori",
+          "Bozze per computer e telefono",
+          "Impaginazione, caratteri e colori",
           "2 giri di revisioni",
-          "File di design consegnati",
+          "File grafici consegnati",
           "Riutilizzabili per lo sviluppo quando vuoi"
         ]
       },
@@ -132,15 +135,16 @@
         "PNG/SVG export"
       ],
       "it": {
-        "name": "Brand Kit",
-        "tagline": "Logo, palette e font — un kit di identità piccolo ma completo, pronto per web, stampa e social",
-        "description": "Un'identità compatta: logo in più versioni, una palette di colori funzionante e l'abbinamento font. Tutto ciò che serve per essere coerenti ovunque.",
+        "name": "Kit del Marchio",
+        "delivery": "3–4 giorni",
+        "tagline": "Logo, colori e caratteri: un kit di identità piccolo ma completo, pronto per web, stampa e social",
+        "description": "Un'identità compatta: logo in più versioni, una palette di colori funzionante e l'abbinamento dei caratteri. Tutto ciò che serve per essere coerenti ovunque.",
         "includes": [
           "Logo (2 varianti)",
           "Palette di colori",
-          "Abbinamento font",
+          "Abbinamento dei caratteri",
           "Avatar social + web",
-          "Export PNG/SVG"
+          "File PNG e SVG"
         ]
       },
       "delivery": "3–4 days",
@@ -165,15 +169,16 @@
         "Before/after report"
       ],
       "it": {
-        "name": "SEO & Velocità",
-        "tagline": "Caricamento più rapido e più visibilità su Google: meta tag, sitemap, immagini compresse e caching pulito",
-        "description": "Un passaggio tecnico sul tuo sito esistente: punteggio di performance, meta tag, sitemap, compressione immagini e caching. Visibilmente più veloce, più facile da trovare.",
+        "name": "SEO e Velocità",
+        "delivery": "2–3 giorni",
+        "tagline": "Caricamento più rapido e più visibilità su Google: meta tag, mappa del sito, immagini compresse e cache ordinata",
+        "description": "Un passaggio tecnico sul tuo sito esistente: punteggio di velocità, meta tag, mappa del sito, compressione immagini e cache. Visibilmente più veloce, più facile da trovare.",
         "includes": [
-          "Passaggio performance (target 90+)",
+          "Controllo velocità (obiettivo 90+)",
           "Titoli, descrizioni e anteprime social",
-          "Sitemap + indicizzazione di base",
+          "Mappa del sito e indicizzazione di base",
           "Compressione immagini",
-          "Report prima/dopo"
+          "Confronto prima e dopo"
         ]
       },
       "delivery": "2–3 days",
@@ -198,15 +203,16 @@
         "Reduced-motion fallback"
       ],
       "it": {
-        "name": "3D & Motion Pack",
-        "tagline": "Scene 3D interattive e animazioni allo scroll che rendono il tuo sito impossibile da dimenticare",
-        "description": "Il tocco inconfondibile di Nicoz: scene WebGL/Three.js, timeline GSAP guidate dallo scroll e micro-interazioni. Il movimento sostiene la storia invece di rallentare la pagina.",
+        "name": "3D e Animazioni",
+        "delivery": "5–8 giorni",
+        "tagline": "Scene 3D interattive e animazioni allo scorrimento che rendono il tuo sito impossibile da dimenticare",
+        "description": "Il tocco inconfondibile di Nicoz: scene WebGL/Three.js, sequenze GSAP guidate dallo scorrimento e micro-interazioni. Il movimento sostiene la storia invece di rallentare la pagina.",
         "includes": [
-          "Hero 3D o motion",
-          "Animazioni legate allo scroll",
+          "Apertura in 3D o animata",
+          "Animazioni legate allo scorrimento",
           "Micro-interazioni",
-          "Guardie di performance su mobile",
-          "Fallback con movimento ridotto"
+          "Prestazioni protette sul telefono",
+          "Versione con meno movimento"
         ]
       },
       "delivery": "5–8 days",
@@ -231,15 +237,16 @@
         "Walkthrough on hand-off"
       ],
       "it": {
-        "name": "CMS & Pannello Admin",
+        "name": "Pannello di Gestione (CMS)",
+        "delivery": "7–10 giorni",
         "tagline": "Modifica testi, immagini e prezzi da un pannello privato — senza codice. Perfetto per contenuti che aggiorni spesso",
-        "description": "Un pannello admin privato dove gestisci da solo i contenuti del sito: testi, immagini, prezzi, orari. Tutto si riflette sul sito in tempo reale.",
+        "description": "Un pannello privato dove gestisci da solo i contenuti del sito: testi, immagini, prezzi, orari. Tutto si riflette sul sito in tempo reale.",
         "includes": [
-          "Pannello admin privato",
+          "Pannello di gestione privato",
           "Accesso con password",
           "Sezioni modificabili decise insieme",
-          "Modifiche live sul sito",
-          "Walkthrough alla consegna"
+          "Modifiche subito visibili sul sito",
+          "Spiegazione guidata alla consegna"
         ]
       },
       "delivery": "7–10 days",
@@ -265,14 +272,15 @@
       ],
       "it": {
         "name": "Negozio E-commerce",
-        "tagline": "Mostra i prodotti con prezzi, categorie e ordinazione diretta su WhatsApp — zero commissioni di marketplace",
-        "description": "Una vera esperienza di negozio: catalogo prodotti con categorie, pagine di dettaglio e checkout diretto via WhatsApp. Le tue vendite, la tua chat, zero commissioni.",
+        "delivery": "7–12 giorni",
+        "tagline": "Mostra i prodotti con prezzi, categorie e ordini diretti su WhatsApp: zero commissioni",
+        "description": "Una vera esperienza di negozio: catalogo prodotti con categorie, pagine di dettaglio e ordine diretto via WhatsApp. Le tue vendite, la tua chat, zero commissioni.",
         "includes": [
           "Catalogo prodotti con categorie",
           "Schede prodotto con prezzi",
           "Ordini via WhatsApp",
-          "Stock e prezzi modificabili",
-          "Layout mobile-first"
+          "Scorte e prezzi modificabili",
+          "Impaginazione pensata per il telefono"
         ]
       },
       "delivery": "7–12 days",
@@ -296,15 +304,16 @@
         "Source handed over"
       ],
       "it": {
-        "name": "Bot Discord & Community Tools",
-        "tagline": "Un bot custom per ordini, ticket e gestione della community — notifiche, ruoli e risposte automatiche",
+        "name": "Bot Discord e Strumenti per Community",
+        "delivery": "4–7 giorni",
+        "tagline": "Un bot su misura per ordini, ticket e gestione della community — notifiche, ruoli e risposte automatiche",
         "description": "Un bot Discord costruito attorno alla tua community: sistema di ticket, risposte automatiche, notifiche e moderazione di base. Configurato, ospitato e consegnato pronto.",
         "includes": [
           "Comandi personalizzati",
           "Flusso ticket o ordini",
           "Notifiche e ruoli",
-          "Setup + aiuto con l'hosting",
-          "Sorgente consegnata"
+          "Configurazione e aiuto con l'hosting",
+          "Codice sorgente consegnato"
         ]
       },
       "delivery": "4–7 days",
@@ -329,13 +338,14 @@
         "Cancel anytime"
       ],
       "it": {
-        "name": "Assistenza & Manutenzione",
-        "tagline": "Tengo il tuo sito aggiornato, sicuro e monitorato ogni mese: piccole fix, aggiornamenti contenuti, controlli di salute",
-        "description": "Un piano mensile che tiene il sito in salute: piccole fix, aggiornamenti di contenuti, controlli di backup e una linea diretta con me per il supporto. Disdici quando vuoi.",
+        "name": "Assistenza e Manutenzione",
+        "delivery": "continuativa",
+        "tagline": "Tengo il tuo sito aggiornato, sicuro e monitorato ogni mese: piccole correzioni, aggiornamenti dei contenuti, controlli periodici",
+        "description": "Un piano mensile che tiene il sito in salute: piccole correzioni, aggiornamenti dei contenuti, controllo delle copie di sicurezza e una linea diretta con me per il supporto. Disdici quando vuoi.",
         "includes": [
-          "Piccole fix e ritocchi",
+          "Piccole correzioni e ritocchi",
           "Aggiornamenti dei contenuti (testi, prezzi, immagini)",
-          "Controllo di salute mensile",
+          "Controllo mensile dello stato del sito",
           "Linea di supporto prioritaria",
           "Disdici quando vuoi"
         ]
@@ -361,15 +371,16 @@
         "Source handed over"
       ],
       "it": {
-        "name": "Bot Telegram & Avvisi",
-        "tagline": "Un bot Telegram custom per avvisi, ordini e gestione dei gruppi — notifiche a ogni evento",
+        "name": "Bot Telegram e Avvisi",
+        "delivery": "4–7 giorni",
+        "tagline": "Un bot Telegram su misura per avvisi, ordini e gestione dei gruppi — notifiche a ogni evento",
         "description": "Un bot Telegram costruito attorno al tuo flusso di lavoro: avvisi istantanei, gestione ordini, messaggi programmati e strumenti per i gruppi. Configurato, ospitato e consegnato pronto.",
         "includes": [
           "Comandi personalizzati",
           "Avvisi e notifiche",
           "Flusso ordini / messaggi programmati",
-          "Setup + aiuto con l'hosting",
-          "Sorgente consegnata"
+          "Configurazione e aiuto con l'hosting",
+          "Codice sorgente consegnato"
         ]
       },
       "delivery": "4–7 days",
@@ -393,15 +404,16 @@
         "Deploy included"
       ],
       "it": {
-        "name": "Web App (PWA)",
-        "tagline": "Una web app installabile che si comporta da app nativa su ogni telefono: veloce, pronta offline, pronta al push",
-        "description": "Una vera applicazione nel browser: installabile da qualunque telefono, funziona offline nelle parti essenziali, con UI mobile-first e salvataggio dati semplice.",
+        "name": "App Web Installabile (PWA)",
+        "delivery": "10–14 giorni",
+        "tagline": "Un'app web installabile che si comporta come un'app vera su ogni telefono: veloce, funziona anche senza rete, pronta per le notifiche",
+        "description": "Una vera applicazione nel browser: installabile da qualunque telefono, funziona senza rete nelle parti essenziali, con interfaccia pensata per il telefono e salvataggio dati semplice.",
         "includes": [
-          "PWA installabile (home screen)",
-          "Modalità offline per le pagine chiave",
-          "UI mobile-first",
-          "Notifiche push (dove supportate)",
-          "Deploy incluso"
+          "Installabile sulla schermata Home",
+          "Pagine principali disponibili senza rete",
+          "Interfaccia pensata per il telefono",
+          "Notifiche (dove supportate)",
+          "Pubblicazione online inclusa"
         ]
       },
       "delivery": "10–14 days",

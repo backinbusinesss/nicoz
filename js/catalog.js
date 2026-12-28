@@ -24,7 +24,7 @@
 
   const CATEGORY_LABELS = {
     en: { all: 'All', website: 'Website', discord: 'Discord', telegram: 'Telegram', app: 'App' },
-    it: { all: 'Tutti', website: 'Website', discord: 'Discord', telegram: 'Telegram', app: 'App' }
+    it: { all: 'Tutti', website: 'Siti web', discord: 'Discord', telegram: 'Telegram', app: 'App' }
   };
   const CATEGORY_ORDER = ['all', 'website', 'discord', 'telegram', 'app'];
 
@@ -108,7 +108,7 @@
         demoLink +
         '<div class="c-card-actions">' +
           '<a class="btn btn-solid" target="_blank" rel="noopener"' +
-             ' aria-label="Order ' + p.name + ' on WhatsApp"' +
+             ' aria-label="' + pick('Order ' + p.name + ' on WhatsApp', 'Ordina ' + p.name + ' su WhatsApp') + '"' +
              ' href="' + waLink(waMsg) + '">' + pick('Order', 'Ordina') +
              ICON_ARROW +
           '</a>' +
@@ -174,7 +174,9 @@
     if (!meta) return;
     meta.textContent =
       products.length + ' ' + pick('services', 'servizi') +
-      (updated ? (lang() === 'it' ? ' · aggiornato ' + updated : ' · updated ' + updated) : '');
+      (updated ? pick(' · updated ', ' · aggiornato il ') +
+        new Date(updated + 'T12:00').toLocaleDateString(pick('en-GB', 'it-IT'),
+          { day: 'numeric', month: 'long', year: 'numeric' }) : '');
   };
 
   const renderAll = () => {
@@ -212,7 +214,7 @@
           '<div class="c-bundle-top">' +
             '<span class="c-bundle-emoji" aria-hidden="true">' + raw.emoji + '</span>' +
             '<div><p class="c-bundle-tag">' +
-              pick('Bundle', 'Bundle') + ' · ' + pick('save', 'risparmi') + ' ' + fmt(save) + '</p>' +
+              pick('Bundle', 'Pacchetto') + ' · ' + pick('save', 'risparmi') + ' ' + fmt(save) + '</p>' +
             '<h3>' + bundle.name + '</h3></div>' +
           '</div>' +
           '<p class="c-bundle-desc">' + (bundle.tagline || '') + '</p>' +
@@ -230,7 +232,7 @@
           '<div class="c-card-actions">' +
             '<a class="btn btn-solid" target="_blank" rel="noopener"' +
                ' href="' + waLink(lang() === 'it'
-                 ? 'Ciao Nicoz! Vorrei ordinare il bundle ' + bundle.name + ' (' + fmt(raw.price) + ').'
+                 ? 'Ciao Nicoz! Vorrei ordinare il pacchetto ' + bundle.name + ' (' + fmt(raw.price) + ').'
                  : 'Hi Nicoz! I am interested in the ' + bundle.name + ' bundle (' + fmt(raw.price) + ').') +
                '">' +
               'WhatsApp' + ICON_WA +

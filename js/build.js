@@ -55,7 +55,7 @@
 
   const labelOf = (list, v) => {
     const found = list.find(x => x.v === v);
-    return found ? pick(found.en, found.it) : '—';
+    return found ? pick(found.en, found.it) : pick(T.notSpec.en, T.notSpec.it);
   };
 
   const T = { /* runtime sentences */
@@ -67,7 +67,7 @@
     est       : { en: 'Estimate',         it: 'Stima' },
     dtProject : { en: 'Project',          it: 'Progetto' },
     dtIdea    : { en: 'Idea',             it: 'Idea' },
-    dtDesign  : { en: 'Design',           it: 'Design' },
+    dtDesign  : { en: 'Design',           it: 'Grafica' },
     dtDomain  : { en: 'Domain',           it: 'Dominio' },
     dtLaunch  : { en: 'Launch',           it: 'Lancio' },
     dtBudget  : { en: 'Budget',           it: 'Budget' },
@@ -76,7 +76,7 @@
     waProd    : { en: 'Products',         it: 'Prodotti' },
     waEst     : { en: 'Estimate',         it: 'Stima' },
     waProj    : { en: 'Project',          it: 'Progetto' },
-    waDesign  : { en: 'Design/mockup',    it: 'Design/bozza' },
+    waDesign  : { en: 'Design/mockup',    it: 'Grafica/bozza' },
     waDomain  : { en: 'Domain/hosting',   it: 'Dominio/hosting' },
     waLaunch  : { en: 'Launch date',      it: 'Data di lancio' },
     waFile    : { en: 'Mockup file ready: I will attach it in the chat',
@@ -86,6 +86,12 @@
     waNotes   : { en: 'Notes',            it: 'Note' },
     mailSub   : { en: 'Idea request',     it: 'Richiesta idea'    },
     mo        : { en: '/mo',              it: '/mese' }
+  };
+
+  const niceDate = v => {
+    const d = new Date(v + 'T12:00');
+    return isNaN(d) ? v : d.toLocaleDateString(pick('en-GB', 'it-IT'),
+      { day: 'numeric', month: 'long', year: 'numeric' });
   };
 
   /* ── data ─────────────────────────────────────────────── */
@@ -160,13 +166,15 @@
     } catch { /* */ }
   };
 
+  /* date + random part: a per-browser counter would give every new
+     visitor the same #IDEA-0001 */
   const nextRef = () => {
-    let seq = 0;
-    try {
-      seq = (parseInt(localStorage.getItem('nicoz-idea-seq') || '0', 10) || 0) + 1;
-      localStorage.setItem('nicoz-idea-seq', String(seq));
-    } catch { seq = 1; }
-    return '#IDEA-' + String(seq).padStart(4, '0');
+    try { localStorage.removeItem('nicoz-idea-seq'); } catch { /* private mode */ }
+    const d = new Date();
+    const day = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const rnd = Array.from({ length: 4 }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
+    return '#IDEA-' + day + '-' + rnd;
   };
 
   const showFieldError = (inputId, msgId, show) => {
@@ -185,7 +193,7 @@
   /* ── step navigation ──────────────────────────────────── */
   let step = 1;
 
-  const goTo = n => {
+  const goTo = (n, scroll = true) => {
     step = n;
     if (n === 3) renderReview();
     panels.forEach(p =>
@@ -195,7 +203,7 @@
       p.classList.toggle('active', i === n);
       p.classList.toggle('done', i < n);
     });
-    scrollWizardIntoView();
+    if (scroll) scrollWizardIntoView();
   };
 
   $$('.wiz-next').forEach(b =>
@@ -307,8 +315,10 @@
   };
 
   const nameEl = $('#f-project');
+  if (nameEl) nameEl.value = state.projectName || '';
   if (nameEl) nameEl.addEventListener('input', () => { state.projectName = nameEl.value; saveDraft(); });
   const dateEl = $('#f-date');
+  if (dateEl) dateEl.value = state.date || '';
   if (dateEl) dateEl.addEventListener('change', () => { state.date = dateEl.value; saveDraft(); });
   const fileEl = $('#f-file');
   const fileLabel = $('#f-file-label');
@@ -391,7 +401,7 @@
                                (state.description.length > 120 ? '…' : '') + '</dd></div>' : '') +
         '<div><dt>' + pick(T.dtDesign.en, T.dtDesign.it) + '</dt><dd>' + labelOf(YESNO, state.design) + '</dd></div>' +
         '<div><dt>' + pick(T.dtDomain.en, T.dtDomain.it) + '</dt><dd>' + labelOf(YESNO, state.domain) + '</dd></div>' +
-        (state.date          ? '<div><dt>' + pick(T.dtLaunch.en, T.dtLaunch.it) + '</dt><dd>' + esc(state.date) + '</dd></div>' : '') +
+        (state.date          ? '<div><dt>' + pick(T.dtLaunch.en, T.dtLaunch.it) + '</dt><dd>' + esc(niceDate(state.date)) + '</dd></div>' : '') +
         '<div><dt>' + pick(T.dtBudget.en, T.dtBudget.it) + '</dt><dd>' +
           (state.budget ? esc(labelOf(BUDGETS, state.budget)) : pick(T.notSpec.en, T.notSpec.it)) + '</dd></div>' +
         (file                ? '<div><dt>' + pick(T.dtFile.en, T.dtFile.it) + '</dt><dd>' +
@@ -440,7 +450,7 @@
     lines.push('');
     lines.push('• ' + pick(T.waDesign.en, T.waDesign.it) + ': ' + labelOf(YESNO, state.design));
     lines.push('• ' + pick(T.waDomain.en, T.waDomain.it) + ': ' + labelOf(YESNO, state.domain));
-    if (state.date)   lines.push('• ' + pick(T.waLaunch.en, T.waLaunch.it) + ': ' + state.date);
+    if (state.date)   lines.push('• ' + pick(T.waLaunch.en, T.waLaunch.it) + ': ' + niceDate(state.date));
     if (state.budget) lines.push('• ' + pick(T.dtBudget.en, T.dtBudget.it) + ': ' + labelOf(BUDGETS, state.budget));
     if (file)         lines.push('• ' + pick(T.waFile.en, T.waFile.it));
     lines.push('');
@@ -453,7 +463,9 @@
   };
 
   /* success view */
-  const showSuccess = ref => {
+  let sentRef = null;
+  const showSuccess = (ref, scroll = true) => {
+    sentRef = ref;
     const msg = buildMessage(ref);
     const waHref =
       'https://wa.me/' + contact.whatsapp + '?text=' + encodeURIComponent(msg);
@@ -474,7 +486,7 @@
     panels.forEach(p => p.classList.toggle('active', p === panel));
     progress.forEach(p => { p.classList.add('done'); p.classList.remove('active'); });
     try { localStorage.removeItem(DRAFT_KEY); } catch { /* */ }
-    scrollWizardIntoView();
+    if (scroll) scrollWizardIntoView();
   };
 
   const submitBtn = $('#wiz-submit');
@@ -509,6 +521,10 @@
     if (step === 3 || $('#step-success').classList.contains('active')) {
       renderReview();
     }
+    const errFile = $('#err-file');
+    if (errFile) errFile.textContent = pick(T.tooLarge.en, T.tooLarge.it);
+    /* the message ready to send follows the language too */
+    if (sentRef && $('#step-success').classList.contains('active')) showSuccess(sentRef, false);
   };
   window.addEventListener('nicoz:lang', relocalize);
 
@@ -526,7 +542,7 @@
   /* ── first paint ──────────────────────────────────────── */
   renderChips();
   renderOptions();
-  goTo(1);
+  goTo(1, false); // no scroll on load: the page opens on its title
   syncChipCount();
 
 })();

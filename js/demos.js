@@ -10,7 +10,7 @@
   const t = (en, it) => (lang() === 'it' ? it : en);
   const DEMO = {
     'one-page-landing':    ['landing', 'brisa.example',        'Scroll inside the window', 'Scorri dentro la finestra'],
-    'static-website':      ['sito',    'forno28.example',      'Build a pizza, book a table', 'Componi una pizza'],
+    'static-website':      ['sito',    'forno28.example',      'Build a pizza, book a table', 'Componi una pizza, prenota un tavolo'],
     'custom-design':       ['design',  'foto-rossi.example',   'Drag the line', 'Trascina la linea'],
     'brand-kit':           ['marchio', 'brand.example',        'Type your own name', 'Scrivi il tuo nome'],
     'seo-speed':           ['seo',     'speed.example',        'Start the race', 'Fai partire la gara'],
@@ -32,7 +32,7 @@
     const mese = p.billing === 'monthly';
     $('#d-title').textContent = L.name;
     $('#d-sub').textContent = L.description || L.tagline || '';
-    $('#d-price').innerHTML = `<b>$${p.price}</b> ${mese ? t('a month', 'al mese') : t('one-time', 'una tantum')}, ${t('delivery', 'consegna')} ${p.delivery}`;
+    $('#d-price').innerHTML = `<b>$${p.price}</b> ${mese ? t('a month, cancel anytime', 'al mese, disdici quando vuoi') : `${t('one-time, delivery', 'una tantum, consegna in')} ${L.delivery}`}`;
     $('#d-url').textContent = url;
     $('#d-hint').textContent = t(en, it);
     document.title = `${L.name}: ${t('live demo', 'demo dal vivo')} | Nicoz`;

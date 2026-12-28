@@ -13,6 +13,7 @@
       "includes": ["static-website", "brand-kit", "seo-speed"],
       "tagline": "Everything you need to get online fast: site, logo and SEO base.",
       "it": {
+        "name": "Partenza",
         "tagline": "Il minimo indispensabile per essere online al più presto: sito, logo e SEO di base."
       },
       "cta": "Start here"
@@ -39,7 +40,8 @@
       "includes": ["static-website", "ecommerce", "custom-design"],
       "tagline": "Mobile-first online store: design, pages and direct ordering.",
       "it": {
-        "tagline": "Negozio online mobile-first: design, pagine e ordini diretti."
+        "name": "Negozio",
+        "tagline": "Negozio online pensato per il telefono: grafica, pagine e ordini diretti."
       },
       "cta": "Sell on mobile"
     },
@@ -52,7 +54,8 @@
       "includes": ["static-website", "cms-admin", "discord-bot", "seo-speed"],
       "tagline": "Website, admin panel and community bot, all connected.",
       "it": {
-        "tagline": "Sito, pannello admin e bot community, tutto connesso."
+        "name": "Completo",
+        "tagline": "Sito, pannello di gestione e bot per la community, tutto collegato."
       },
       "cta": "Get the stack"
     },
@@ -63,10 +66,10 @@
       "emoji": "💎",
       "price": 540,
       "includes": ["one-page-landing", "static-website", "custom-design", "brand-kit", "seo-speed", "3d-motion", "cms-admin", "ecommerce", "discord-bot", "telegram-bot", "web-app-pwa"],
-      "tagline": "Every product in the catalog, bundled and delivered in order.",
+      "tagline": "Every one-time service in the catalog, delivered in order.",
       "it": {
-        "name": "Everything",
-        "tagline": "Ogni prodotto del catalogo, in bundle e consegnato in ordine."
+        "name": "Tutto",
+        "tagline": "Tutti i servizi una tantum del catalogo, consegnati in ordine."
       },
       "cta": "Take it all"
     }

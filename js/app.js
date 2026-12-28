@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const $  = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
+  const t = (en, it) => (window.NicozI18N ? window.NicozI18N.t(en, it) : en);
+
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE    = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGSAP = typeof gsap !== 'undefined';
@@ -28,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const setMenu = open => {
       document.body.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? t('Close menu', 'Chiudi menu') : t('Open menu', 'Apri menu'));
       panel.setAttribute('aria-hidden', String(!open));
       document.body.style.overflow = open ? 'hidden' : '';
     };
@@ -143,13 +145,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!status) return;
     const stored = read();
     if (!stored) {
-      status.textContent = 'Nessuna scelta salvata: nessuna categoria facoltativa è attiva.';
+      status.textContent = t('No choice saved: no optional category is active.',
+                             'Nessuna scelta salvata: nessuna categoria facoltativa è attiva.');
       return;
     }
-    const on = ['experience', 'analytics'].filter(k => stored[k]);
+    const names = { experience: t('Experience', 'Esperienza'), analytics: t('Analytics', 'Analisi') };
+    const on = Object.keys(names).filter(k => stored[k]).map(k => names[k]);
     status.textContent = on.length
-      ? 'Salvato su questo dispositivo — attivi: ' + on.join(', ') + '.'
-      : 'Salvato su questo dispositivo — solo categorie necessarie.';
+      ? t('Saved on this device. Active: ', 'Salvato su questo dispositivo. Attivi: ') + on.join(', ') + '.'
+      : t('Saved on this device. Necessary categories only.',
+          'Salvato su questo dispositivo. Solo categorie necessarie.');
   };
 
   const refresh = () => { syncToggles(); describe(); };
@@ -166,5 +171,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   refresh();
+  window.addEventListener('nicoz:lang', describe);
 
 });
