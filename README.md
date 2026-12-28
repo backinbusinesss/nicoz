@@ -19,7 +19,7 @@ button (`js/fab.js` → `css/catalog.css`).
 ## Home page
 
 - `css/home.css`, `js/home.js`: layout, works filter, videos that play only when visible.
-- `js/lettere.js`: the interactive 3D letters (three.js r128).
+- `js/lettere.js`: the interactive chrome letters (three.js r128); shapes in `dati/lettere.json` and reflections in `img/riflessi.jpg`, both exported from Blender.
 - English text is written in the page; the Italian version sits in each element's `data-it`.
 - Works are the `<article class="lav">` blocks; `data-g` is `live`, `app` or `prop` and drives the filter. Photos are in `img/lavori/`.
 - Redesign proposals must keep their "not commissioned / not the official site" label.

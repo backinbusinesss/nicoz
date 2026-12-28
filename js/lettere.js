@@ -1,71 +1,59 @@
-/* Le lettere 3D della home: si afferrano, si lanciano, saltano al clic.
-   Three.js r128 (caricato prima di questo file). Niente WebGL: resta l'immagine di riserva. */
-(() => {
+/* Le lettere in cromo della home: si afferrano, si lanciano, saltano al clic.
+   Forme e riflessi nascono in Blender (cromo3d.py) e arrivano da dati/lettere.json e img/riflessi.jpg.
+   Three.js r128 (caricato prima di questo file). Senza WebGL resta la scritta di riserva. */
+(async () => {
   const box = document.getElementById('lettere');
   if (!box || typeof THREE === 'undefined') return;
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
-  catch { return; }
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let renderer, dati, cielo;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    [dati, cielo] = await Promise.all([
+      fetch('dati/lettere.json').then(r => { if (!r.ok) throw r.status; return r.json(); }),
+      new THREE.TextureLoader().loadAsync('img/riflessi.jpg')]);
+  } catch { box.classList.add('ferme'); return; }
+  cielo.generateMipmaps = false; cielo.minFilter = cielo.magFilter = THREE.LinearFilter; cielo.wrapS = THREE.RepeatWrapping;
   box.appendChild(renderer.domElement);
   box.classList.add('viva');
 
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(28, 1, .1, 100);
 
-  /* riflessi: un piccolo studio fotografico fatto di pannelli luminosi */
-  const studio = new THREE.Scene();
-  studio.background = new THREE.Color(0x8f8a80);
-  const pannello = (x, y, z, w, h, k) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
-    m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
-  };
-  pannello(-6, 7, 5, 6, 3, 5); pannello(7, 3, 4, 1.4, 8, 4); pannello(0, 9, -3, 9, 2, 3); pannello(0, -8, 0, 20, 20, .5);
-  const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(studio, .03).texture;
+  /* cromo: ogni punto riflette l'ambiente, più una lama di luce che passa */
+  const comune = { cielo: { value: cielo }, giro: { value: 0 }, lama: { value: -2 }, lampo: { value: 0 } };
+  const cromo = specchio => new THREE.ShaderMaterial({
+    transparent: specchio, uniforms: { ...comune, specchio: { value: specchio ? 1 : 0 } },
+    vertexShader: `varying vec3 vN, vP; void main(){ vec4 p = modelMatrix * vec4(position, 1.); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
+    fragmentShader: `uniform sampler2D cielo; uniform float giro, lama, lampo, specchio; varying vec3 vN, vP;
+      void main(){
+        vec3 n = normalize(vN), v = normalize(vP - cameraPosition), r = reflect(v, n);
+        float a = giro, c = cos(a), s = sin(a); vec3 q = vec3(c * r.x - s * r.z, r.y, s * r.x + c * r.z);
+        vec2 uv = vec2(atan(q.x, -q.z) / 6.2831853 + .5, asin(clamp(q.y, -1., 1.)) / 3.1415927 + .5);
+        vec3 k = pow(texture2D(cielo, uv).rgb, vec3(2.2));
+        float f = pow(1. - max(dot(n, -v), 0.), 4.);
+        k = k * (1.05 + lampo * 1.2) + f * vec3(.35, .42, .5);
+        float x = r.x - lama; k += vec3(1.5) * exp(-x * x * 90.) * smoothstep(-.1, .6, r.z) * smoothstep(-.9, .3, r.y);
+        k += vec3(1.8) * smoothstep(.93, .97, r.y);
+        k = k * (2.51 * k + .03) / (k * (2.43 * k + .59) + .14);
+        float o = mix(1., .42 * smoothstep(-1.15, .05, vP.y), specchio);
+        gl_FragColor = vec4(pow(clamp(k, 0., 1.), vec3(1. / 2.2)), o);
+      }`
+  });
+  const MAT = cromo(false), MAT2 = cromo(true);
 
-  const sole = new THREE.DirectionalLight(0xfff4e0, .95);
-  sole.position.set(-5, 9, 8);
-  sole.castShadow = true;
-  sole.shadow.mapSize.set(2048, 2048);
-  Object.assign(sole.shadow.camera, { left: -9, right: 9, top: 9, bottom: -4, near: 1, far: 30 });
-  sole.shadow.radius = 7; sole.shadow.bias = -.0006;
-  scene.add(sole, new THREE.AmbientLight(0xffffff, .1));
-
-  const terra = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShadowMaterial({ opacity: .2 }));
-  terra.rotation.x = -Math.PI / 2; terra.receiveShadow = true;
-  scene.add(terra);
-
-  /* sagome disegnate a mano, alte 2 */
-  const poli = p => { const s = new THREE.Shape(); p.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath(); return s; };
-  const pillola = (s, w, h, t) => { // rettangolo con le estremità tonde, da usare come contorno o foro
-    const r = w / 2 - t, a = h / 2 - w / 2;
-    s.absarc(0, a, r, 0, Math.PI, false); s.absarc(0, -a, r, Math.PI, Math.PI * 2, false); s.closePath(); return s;
-  };
-  const N = poli([[-.72, -1], [-.24, -1], [-.24, .12], [.2, -1], [.72, -1], [.72, 1], [.24, 1], [.24, -.12], [-.2, 1], [-.72, 1]]);
-  const I = poli([[-.25, -1], [.25, -1], [.25, 1], [-.25, 1]]);
-  const Z = poli([[-.68, -1], [.68, -1], [.68, -.54], [-.02, -.54], [.68, .56], [.68, 1], [-.64, 1], [-.64, .54], [.02, .54], [-.68, -.56]]);
-  const O = pillola(new THREE.Shape(), 1.48, 2, 0); O.holes.push(pillola(new THREE.Path(), 1.48, 2, .49));
-  const C = new THREE.Shape(), a = .27;
-  C.absarc(0, a, .74, 0, Math.PI, false); C.absarc(0, -a, .74, Math.PI, Math.PI * 2, false);
-  C.lineTo(.27, -a); C.absarc(0, -a, .25, 0, -Math.PI, true); C.absarc(0, a, .25, Math.PI, 0, true); C.lineTo(.74, a); C.closePath();
-
-  const NOMI = [[N, 0xff4b2b, 1.44], [I, 0x1746ff, .5], [C, 0xff7fb2, 1.48], [O, 0x00a37a, 1.48], [Z, 0x0f1b3d, 1.36]];
-  const SPAZIO = .3, LARGO = NOMI.reduce((s, n) => s + n[2], 0) + SPAZIO * 4;
-  const G = new THREE.Group(); scene.add(G);
-  let x = -LARGO / 2;
-  const L = NOMI.map(([forma, col, w], i) => {
-    const geo = new THREE.ExtrudeGeometry(forma, { depth: .52, bevelEnabled: true, bevelThickness: .1, bevelSize: .07, bevelOffset: -.05, bevelSegments: 8, curveSegments: 40 });
-    geo.translate(0, 0, -.26);
-    const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: new THREE.Color(col).convertSRGBToLinear(), roughness: .2, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: .42 }));
-    m.castShadow = m.receiveShadow = true;
-    const casa = new THREE.Vector3(x + w / 2, 1.03, 0); x += w + SPAZIO;
-    m.position.copy(casa); if (!REDUCED) m.position.y = 9 + i * 2.6;
-    m.userData = { casa, v: new THREE.Vector3(), r: new THREE.Vector3(REDUCED ? 0 : .5, 0, REDUCED ? 0 : (i % 2 ? .7 : -.7)), w: new THREE.Vector3(), i, parte: REDUCED ? 0 : .15 + i * .13 };
-    G.add(m); return m;
+  const LARGHI = [1.44, .5, 1.48, 1.48, 1.36], NOMI = LARGHI.map(w => [0, 0, w]);
+  const SPAZIO = .3, LARGO = LARGHI.reduce((s, w) => s + w, 0) + SPAZIO * 4;
+  const G = new THREE.Group(), SP = new THREE.Group(); SP.scale.y = -1; scene.add(SP, G);
+  const byte = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+  const L = dati.map((d, i) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(byte(d.p)), v => v / 20000), 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(byte(d.n)), 3, true));
+    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(byte(d.i)), 1));
+    const m = new THREE.Mesh(geo, MAT), casa = new THREE.Vector3(0, 1.03, 0);
+    m.position.y = REDUCED ? 1.03 : 8 + i * 2.4;
+    m.userData = { casa, base: 1.03, v: new THREE.Vector3(), r: new THREE.Vector3(REDUCED ? 0 : .4, REDUCED ? 0 : -2.4, 0), w: new THREE.Vector3(), i, parte: REDUCED ? 0 : .1 + i * .12, ombra: new THREE.Mesh(geo, MAT2) };
+    SP.add(m.userData.ombra); G.add(m); return m;
   });
 
   /* telefono in verticale: NI sopra, COZ sotto, così le lettere restano grandi */
@@ -86,7 +74,7 @@
     const t = Math.tan(cam.fov * Math.PI / 360);
     const d = due ? Math.max((4.92 + .7) / 2 / t / cam.aspect, 5.6 / 2 / t) : Math.max((LARGO + 1.5) / 2 / t / cam.aspect, 3.5 / 2 / t);
     const my = due ? 2 : .98;
-    cam.position.set(0, my + d * .13, d); cam.lookAt(0, my, 0); cam.updateProjectionMatrix();
+    cam.position.set(0, my + d * .045, d); cam.lookAt(0, my, 0); cam.updateProjectionMatrix();
   };
   new ResizeObserver(() => { misura(); if (REDUCED) disegna(); }).observe(box);
 
@@ -95,11 +83,9 @@
   let presa = null, giu = 0, mosso = 0, sopra = null, ferma = false; const scarto = new THREE.Vector3();
   const agg = e => { const b = box.getBoundingClientRect(); P.set((e.clientX - b.left) / W * 2 - 1, -(e.clientY - b.top) / H * 2 + 1); raggio.setFromCamera(P, cam); raggio.ray.intersectPlane(piano, mira); };
   const cosa = () => raggio.intersectObjects(L)[0]?.object || null;
-  const COLORI = ['#ffc400', '#ff8fb8', '#7fd6ff', '#5fe0b0', '#ff7a4d'];
-  let nCol = 0;
   const salta = m => {
     const u = m.userData; u.v.y = 8.6; u.w.y += (u.i % 2 ? -1 : 1) * 12.6;
-    nCol = (nCol + 1) % COLORI.length; document.documentElement.style.setProperty('--fondo', COLORI[nCol]);
+    comune.lampo.value = 1;
     if (REDUCED) { u.v.set(0, 0, 0); u.w.set(0, 0, 0); disegna(); }
   };
   box.addEventListener('pointermove', e => { agg(e); if (presa) mosso += Math.abs(e.movementX) + Math.abs(e.movementY); sopra = presa || cosa(); box.style.cursor = presa ? 'grabbing' : sopra ? 'grab' : ''; });
@@ -115,7 +101,11 @@
   mira.set(99, 99, 0);
   document.getElementById('scuoti')?.addEventListener('click', () => L.forEach((m, i) => setTimeout(() => { const u = m.userData; u.v.y = 7 + i * .5; u.w.y += 12.6; }, i * 70)));
 
-  const disegna = () => renderer.render(scene, cam);
+  const disegna = () => {
+    SP.rotation.y = G.rotation.y;
+    for (const m of L) { const o = m.userData.ombra; o.position.copy(m.position); o.rotation.copy(m.rotation); o.scale.copy(m.scale); }
+    renderer.render(scene, cam);
+  };
   let tempo = 0, prima = 0;
   const T = Math.PI * 2;
   const passo = dt => {
@@ -134,7 +124,7 @@
         u.v.x += ((u.casa.x + sp - p.x) * 90 - u.v.x * 11) * dt;
         u.v.z += ((u.casa.z + (sopra === m ? .45 : 0) - p.z) * 90 - u.v.z * 12) * dt;
         const giro = Math.round(u.r.y / T) * T;
-        u.w.y += ((giro + (sopra === m ? Math.max(-.5, Math.min(.5, (mira.x - p.x) * .5)) : 0) - u.r.y) * (p.y > u.base + .17 ? 12 : 90) - u.w.y * (p.y > u.base + .17 ? .8 : 11)) * dt;
+        u.w.y += ((giro + (sopra === m ? Math.max(-.5, Math.min(.5, (mira.x - p.x) * .5)) : Math.sin(tempo * .55 + u.i * .8) * .17) - u.r.y) * (p.y > u.base + .17 ? 12 : 40) - u.w.y * (p.y > u.base + .17 ? .8 : 11)) * dt;
         u.w.x += (-u.r.x * 120 - u.w.x * 10) * dt; u.w.z += (-u.r.z * 120 - u.w.z * 9) * dt;
       }
       p.addScaledVector(u.v, dt); u.r.addScaledVector(u.w, dt);
@@ -146,6 +136,9 @@
       if (p.y <= u.base + .01) p.y = u.base + k;
     }
     const px = Math.abs(P.x) > 1 ? 0 : P.x;
+    comune.giro.value += dt * .045 + (px * .5 - (comune.px || 0)) * Math.min(1, dt * 3); comune.px = (comune.px || 0) + (px * .5 - (comune.px || 0)) * Math.min(1, dt * 3);
+    comune.lampo.value *= Math.exp(-3.2 * dt);
+    comune.lama.value = ((tempo * .42 + 1.2) % 4.2) - 2.1;
     G.rotation.y += (px * .07 - G.rotation.y) * Math.min(1, dt * 4);
   };
   const giro = ora => {
