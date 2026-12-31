@@ -56,6 +56,11 @@
     SP.add(m.userData.ombra); G.add(m); return m;
   });
 
+  /* stili (sabbia, lava, acqua, nuvole): js/lettere-stili.js. Sul telefono meno particelle */
+  const tier = matchMedia('(pointer: coarse)').matches || innerWidth < 760 ? .38 : 1;
+  let ST = null;
+  try { ST = window.NicozStili ? window.NicozStili({ THREE, scene, L, comune, cielo, MAT, MAT2, REDUCED, tier }) : null; } catch (e) { console.warn(e); }
+
   /* telefono in verticale: NI sopra, COZ sotto, così le lettere restano grandi */
   let W = 0, H = 0, righe = 0;
   const disponi = r => {
@@ -75,6 +80,7 @@
     const d = due ? Math.max((4.92 + .7) / 2 / t / cam.aspect, 5.6 / 2 / t) : Math.max((LARGO + 1.5) / 2 / t / cam.aspect, 3.5 / 2 / t);
     const my = due ? 2 : .98;
     cam.position.set(0, my + d * .045, d); cam.lookAt(0, my, 0); cam.updateProjectionMatrix();
+    if (ST) ST.misura(cam, H, renderer.getPixelRatio());
   };
   new ResizeObserver(() => { misura(); if (REDUCED) disegna(); }).observe(box);
 
@@ -117,6 +123,7 @@
     const salvo = vola();
     SP.rotation.y = G.rotation.y;
     for (const m of L) { const o = m.userData.ombra; o.position.copy(m.position); o.rotation.copy(m.rotation); o.scale.copy(m.scale); }
+    if (ST) { cam.updateMatrixWorld(); ST.vista(cam); }
     renderer.render(scene, cam);
     if (salvo) L.forEach((m, i) => { m.position.copy(salvo[i][0]); m.rotation.copy(salvo[i][1]); });
   };
@@ -154,6 +161,7 @@
     comune.lampo.value *= Math.exp(-3.2 * dt);
     comune.lama.value = ((tempo * .42 + 1.2) % 4.2) - 2.1;
     G.rotation.y += (px * .07 - G.rotation.y) * Math.min(1, dt * 4);
+    if (ST) ST.passo(dt, tempo);
   };
   const giro = ora => {
     if (ferma) return;
@@ -162,12 +170,20 @@
     for (let i = 0; i < 3; i++) passo(dt / 3);
     disegna(); requestAnimationFrame(giro);
   };
+  /* scelta dello stile */
+  document.querySelectorAll('[data-stile]').forEach(b => b.addEventListener('click', () => {
+    if (!ST) return;
+    ST.usa(b.dataset.stile);
+    document.querySelectorAll('[data-stile]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (REDUCED) { ST.passo(0, 0); disegna(); }
+  }));
+  if (ST) document.querySelector('.stili')?.removeAttribute('hidden');
   misura();
   if (REDUCED) { disegna(); return; }
   let vista = true;
   const avvia = () => { const vai = vista && !document.hidden; if (vai && ferma) { ferma = false; prima = performance.now(); requestAnimationFrame(giro); } else if (!vai) ferma = true; };
   new IntersectionObserver(e => { vista = e[0].isIntersecting; avvia(); }).observe(box);
   document.addEventListener('visibilitychange', avvia);
-  window.__lettere = { L, passo, disegna };
+  window.__lettere = { L, passo, disegna, ST };
   requestAnimationFrame(giro);
 })();

@@ -79,6 +79,14 @@
       <div class="apre-giu largo">
         <h1 data-it="Siti, app e spot 3D che si fanno notare.">Websites, apps and 3D ads that get noticed.</h1>
         <div class="apre-azioni">
+          <div class="stili" role="group" aria-labelledby="stili-t" hidden>
+            <span id="stili-t" class="sr-only" data-it="Stile delle lettere">Letter style</span>
+            <button type="button" data-stile="cromo" aria-pressed="true"><i></i><span data-it="Cromo">Chrome</span></button>
+            <button type="button" data-stile="sabbia" aria-pressed="false"><i></i><span data-it="Sabbia">Sand</span></button>
+            <button type="button" data-stile="lava" aria-pressed="false"><i></i><span data-it="Lava">Lava</span></button>
+            <button type="button" data-stile="acqua" aria-pressed="false"><i></i><span data-it="Acqua">Water</span></button>
+            <button type="button" data-stile="nuvole" aria-pressed="false"><i></i><span data-it="Nuvole">Clouds</span></button>
+          </div>
           <button type="button" id="scuoti" class="scuoti" data-it="Scuoti le lettere">Shake the letters</button>
           <a href="#projects" class="btn btn-solid" data-it="Guarda i lavori">See the work</a>
         </div>
@@ -472,6 +480,7 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/lettere-stili.js"></script>
   <script defer src="js/lettere.js"></script>
   <script defer src="js/home.js"></script>
 </body>

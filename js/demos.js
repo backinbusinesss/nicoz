@@ -14,7 +14,7 @@
     'custom-design':       ['design',  'foto-rossi.example',   'Drag the line', 'Trascina la linea'],
     'brand-kit':           ['marchio', 'brand.example',        'Type your own name', 'Scrivi il tuo nome'],
     'seo-speed':           ['seo',     'speed.example',        'Start the race', 'Fai partire la gara'],
-    '3d-motion':           ['tredi',   'camera.example',       'Spin it, open it, change its finish', 'Girala, aprila, cambia finitura'],
+    '3d-motion':           ['tredi',   'studio3d.example',     'Pick an object, spin it, open it', 'Scegli un oggetto, giralo, aprilo'],
     'cms-admin':           ['cms',     'forno28.example/admin','Change the menu, live', 'Cambia il menù dal vivo'],
     'ecommerce':           ['negozio', 'notte.example',        'Put a perfume in the bag', 'Metti un profumo in borsa'],
     'support-maintenance': ['guardia', 'status.example',       'Break something on purpose', 'Rompi qualcosa apposta']

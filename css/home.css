@@ -18,6 +18,20 @@
 .apre-azioni { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; align-items: center; }
 .scuoti { font-weight: 500; font-size: 1rem; padding: .95rem 1.2rem; color: var(--muted); transition: color .25s; }
 .scuoti:hover { color: var(--bianco); }
+/* stile delle lettere: cinque gocce di materiale, il nome compare solo su quella scelta */
+.stili { display: flex; align-items: center; gap: .15rem; padding: .3rem; border-radius: 99px; background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); margin-right: .4rem; }
+.stili[hidden] { display: none; }
+.stili button { display: flex; align-items: center; gap: .55rem; padding: .32rem; border-radius: 99px; color: var(--bianco); font-size: .95rem; font-weight: 500; transition: background .3s, padding .3s; }
+.stili button:hover { background: rgb(255 255 255 / .07); }
+.stili button[aria-pressed=true] { background: rgb(255 255 255 / .1); padding-right: .9rem; }
+.stili button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.stili button[aria-pressed=true] span { position: static; width: auto; height: auto; clip-path: none; }
+.stili i { width: 24px; height: 24px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18), 0 2px 8px rgb(0 0 0 / .5); }
+.stili [data-stile=cromo] i { background: radial-gradient(circle at 34% 28%, #fff 0, #c9d4dc 22%, #47525b 58%, #0e1114 74%, #aab7c1 100%); }
+.stili [data-stile=sabbia] i { background: radial-gradient(circle at 34% 28%, #fbe6c0 0, #d4a56a 38%, #8a5f34 78%, #4a3119 100%); }
+.stili [data-stile=lava] i { background: radial-gradient(circle at 40% 36%, #fff1b8 0, #ff9a2e 22%, #c8360a 48%, #3a0d04 72%, #120605 100%); box-shadow: inset 0 0 0 1px rgb(255 140 60 / .35), 0 0 14px rgb(255 90 20 / .35); }
+.stili [data-stile=acqua] i { background: radial-gradient(circle at 34% 28%, #fff 0, #bfe6ff 18%, #3d93cf 52%, #0b2f4d 82%, #5fb6ea 100%); }
+.stili [data-stile=nuvole] i { background: radial-gradient(circle at 38% 32%, #fff 0, #eef2f6 40%, #aeb9c6 75%, #6d7a89 100%); }
 
 /* ---------- la fotocamera che si apre ---------- */
 .smonta { height: 460vh; background: var(--nero); }
@@ -152,6 +166,8 @@
   .testa, .muro-testa { grid-template-columns: 1fr; }
   .apre-giu { grid-template-columns: 1fr; gap: 1.3rem; }
   .apre-azioni { justify-content: flex-start; flex-direction: row-reverse; justify-content: flex-end; }
+  .stili { order: 3; margin: 0; }
+  .apre-azioni { flex-wrap: wrap; }
   #lettere { inset: 76px 0 clamp(12rem, 26svh, 15rem); }
   .film { grid-template-columns: 1fr 1fr; }
   .film .f-doppio { grid-column: 1 / -1; }

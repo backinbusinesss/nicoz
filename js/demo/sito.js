@@ -1,18 +1,11 @@
 /* Sito di una pizzeria inventata: menù, pizza da comporre, prenotazione con la pianta della sala. */
 const caso = s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) ^ Math.imul(s ^ s >>> 13, 3266489917), ((s ^= s >>> 16) >>> 0) / 4294967296);
-const DISEGNI = {
-  mozzarella: r => `<ellipse rx="${11 + r() * 6}" ry="${8 + r() * 5}" fill="#fff7e4"/><ellipse cx="-3" cy="-2" rx="5" ry="3" fill="#fff" opacity=".8"/>`,
-  basilico: () => `<path d="M0-13C10-7 9 7 0 14C-9 7-10-7 0-13Z" fill="#2c8a3a"/><path d="M0-10V12" stroke="#8fd08c" stroke-width="1.2"/>`,
-  olive: () => `<circle r="7.500" fill="#1c1a22"/><circle r="3" fill="#c9732b"/>`,
-  funghi: () => `<path d="M-11 0A11 9 0 0 1 11 0Q6 3 3.500 2V10H-3.500V2Q-6 3-11 0Z" fill="#e9d6b8" stroke="#a88b62" stroke-width="1.300"/>`,
-  salame: () => `<circle r="14" fill="#c02a1c"/><circle cx="-5" cy="-3" r="1.800" fill="#f3b5a4"/><circle cx="4" cy="4" r="2.200" fill="#f3b5a4"/><circle cx="4" cy="-6" r="1.400" fill="#f3b5a4"/><circle cx="-4" cy="7" r="1.300" fill="#f3b5a4"/>`,
-  pomodorini: () => `<circle r="9" fill="#e3301b"/><circle r="6" fill="#ff7a55"/><circle cx="-2" cy="-2" r="1.200" fill="#ffd9a0"/><circle cx="3" cy="1" r="1.200" fill="#ffd9a0"/>`,
-  peperoncino: () => `<path d="M-12 4Q0-10 13-5Q3-2-12 4Z" fill="#ff2d1a"/><path d="M13-5l4-4" stroke="#2c8a3a" stroke-width="2.500"/>`,
-  rucola: () => `<path d="M0-15Q5-10 2-7Q9-6 3-1Q9 3 2 6L0 15L-2 6Q-9 3-3-1Q-9-6-2-7Q-5-10 0-15Z" fill="#4c9a2c"/>`
-};
+/* la pizza è fotografata a strati (Blender, vista dall'alto): base e un PNG trasparente per condimento, con le sue ombre */
+const PZ = 'img/demo/pizza/';
 export default (host, { t, view, on, fra, quieto }) => {
-  const ING = [['mozzarella', t('Mozzarella', 'Mozzarella'), 1.5, 11], ['basilico', t('Basil', 'Basilico'), .5, 7], ['olive', t('Olives', 'Olive'), 1, 10], ['funghi', t('Mushrooms', 'Funghi'), 1.5, 9], ['salame', t('Spicy salami', 'Salame piccante'), 2, 8], ['pomodorini', t('Cherry tomatoes', 'Pomodorini'), 1, 10], ['peperoncino', t('Chilli', 'Peperoncino'), .5, 7], ['rucola', t('Rocket', 'Rucola'), 1, 11]];
-  const MENU = [['Marinara', t('Tomato, garlic, oregano', 'Pomodoro, aglio, origano'), 6, []], ['Margherita', t('Tomato, mozzarella, basil', 'Pomodoro, mozzarella, basilico'), 7, ['mozzarella', 'basilico']], ['Diavola', t('Mozzarella, spicy salami, chilli', 'Mozzarella, salame piccante, peperoncino'), 9, ['mozzarella', 'salame', 'peperoncino']], ['Boscaiola', t('Mozzarella, mushrooms, olives', 'Mozzarella, funghi, olive'), 9.5, ['mozzarella', 'funghi', 'olive']], ['Orto', t('Mozzarella, cherry tomatoes, rocket', 'Mozzarella, pomodorini, rucola'), 9, ['mozzarella', 'pomodorini', 'rucola']]];
+  /* in ordine di strato: prima quello che sta sotto */
+  const ING = [['mozzarella', t('Fior di latte', 'Fior di latte'), 1.5], ['pomodorini', t('Cherry tomatoes', 'Pomodorini'), 1], ['cipolla', t('Red onion', 'Cipolla rossa'), .5], ['peperoni', t('Roast peppers', 'Peperoni'), 1.5], ['funghi', t('Mushrooms', 'Funghi'), 1.5], ['olive', t('Black olives', 'Olive nere'), 1], ['salame', t('Spicy salami', 'Salame piccante'), 2], ['acciughe', t('Anchovies', 'Acciughe'), 2], ['peperoncino', t('Fresh chilli', 'Peperoncino'), .5], ['prosciutto', t('Parma ham', 'Prosciutto crudo'), 3], ['rucola', t('Rocket', 'Rucola'), 1], ['basilico', t('Basil', 'Basilico'), .5]];
+  const MENU = [['Marinara', t('Tomato, garlic, oregano', 'Pomodoro, aglio, origano'), 6, []], ['Margherita', t('Tomato, mozzarella, basil', 'Pomodoro, mozzarella, basilico'), 7, ['mozzarella', 'basilico']], ['Diavola', t('Mozzarella, spicy salami, chilli', 'Mozzarella, salame piccante, peperoncino'), 9, ['mozzarella', 'salame', 'peperoncino']], ['Boscaiola', t('Mozzarella, mushrooms, olives', 'Mozzarella, funghi, olive'), 9.5, ['mozzarella', 'funghi', 'olive']], ['Ortolana', t('Mozzarella, cherry tomatoes, peppers, red onion', 'Mozzarella, pomodorini, peperoni, cipolla rossa'), 9.5, ['mozzarella', 'pomodorini', 'peperoni', 'cipolla']], ['Napoli', t('Mozzarella, anchovies, oregano', 'Mozzarella, acciughe, origano'), 8.5, ['mozzarella', 'acciughe']], ['Crudo e rucola', t('Mozzarella, Parma ham, rocket', 'Mozzarella, prosciutto crudo, rucola'), 11, ['mozzarella', 'prosciutto', 'rucola']]];
   const eur = n => '€' + n.toFixed(2).replace('.', t('.', ','));
   const adesso = new Date(), h = adesso.getHours(), aperto = h >= 18 && h < 23;
   const TAVOLI = [[70, 70, 2], [165, 70, 2], [260, 70, 4], [375, 70, 4], [70, 190, 4], [185, 190, 6], [320, 190, 2], [405, 190, 2], [90, 305, 2], [220, 305, 4], [365, 305, 6]];
@@ -23,10 +16,8 @@ export default (host, { t, view, on, fra, quieto }) => {
       <p class="ora ${aperto ? 'si' : ''}">${aperto ? t('Open now, until 23:00', 'Aperto adesso, fino alle 23:00') : t('Opens at 18:00', 'Apre alle 18:00')}</p>
       <button type="button" class="tasto" data-v="tavolo">${t('Book a table', 'Prenota un tavolo')}</button></div></section>
     <section id="s-menu"><h2>${t('The menu', 'Il menù')}</h2><ul class="lista">${MENU.map((m, i) => `<li><button type="button" data-m="${i}"><b>${m[0]}</b><span>${m[1]}</span><i>${eur(m[2])}</i></button></li>`).join('')}</ul></section>
-    <section id="s-crea"><div class="tavola"><svg viewBox="-160 -160 320 320" role="img" aria-label="${t('Your pizza', 'La tua pizza')}">
-        <defs><radialGradient id="cr"><stop offset=".78" stop-color="#f0bd6a"/><stop offset=".92" stop-color="#d98f3c"/><stop offset="1" stop-color="#a65f22"/></radialGradient><radialGradient id="po"><stop offset=".2" stop-color="#d8371b"/><stop offset="1" stop-color="#b3210e"/></radialGradient></defs>
-        <circle r="152" fill="#8a5a30"/><circle r="152" fill="none" stroke="#6e4522" stroke-width="3"/><circle r="138" fill="url(#cr)"/><circle r="114" fill="url(#po)"/><g class="sopra"></g></svg></div>
-      <div><h2>${t('Make yours', 'Crea la tua')}</h2><p class="nome"></p><div class="ing">${ING.map(x => `<button type="button" data-i="${x[0]}" aria-pressed="false"><svg viewBox="-17 -17 34 34" aria-hidden="true">${DISEGNI[x[0]](caso(3))}</svg>${x[1]}</button>`).join('')}</div>
+    <section id="s-crea"><div class="tavola"><div class="pz" role="img" aria-label="${t('Your pizza', 'La tua pizza')}"><img class="base" src="${PZ}base.webp" width="1200" height="1200" alt="" decoding="async">${ING.map(x => `<img data-k="${x[0]}" src="${PZ}${x[0]}.webp" width="1200" height="1200" alt="" decoding="async">`).join('')}</div></div>
+      <div><h2>${t('Make yours', 'Crea la tua')}</h2><p class="nome"></p><div class="ing">${ING.map(x => `<button type="button" data-i="${x[0]}" aria-pressed="false"><img src="${PZ}i-${x[0]}.webp" width="96" height="96" alt="" aria-hidden="true">${x[1]}</button>`).join('')}</div>
       <p class="conto"><span>${t('Your pizza', 'La tua pizza')}</span><b></b></p></div></section>
     <section id="s-tavolo"><h2>${t('Pick your table', 'Scegli il tavolo')}</h2>
       <div class="scelte"><div role="group" aria-label="${t('Day', 'Giorno')}" class="giorni">${Array.from({ length: 5 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return `<button type="button" data-g="${i}" aria-pressed="${!i}">${i ? d.toLocaleDateString(t('en-GB', 'it-IT'), { weekday: 'short', day: 'numeric' }) : t('Today', 'Oggi')}</button>`; }).join('')}</div>
@@ -40,17 +31,10 @@ export default (host, { t, view, on, fra, quieto }) => {
   const vai = s => view.scrollTo({ top: $('#s-' + s).offsetTop - 60, behavior: quieto ? 'auto' : 'smooth' });
 
   /* pizza */
-  const su = new Set(['mozzarella', 'basilico']), G = $('.sopra');
-  const pizza = nuovo => {
-    const pos = i => { const r = caso(97 * (i + 3)), out = []; for (let k = 0; k < ING[i][3]; k++) { const a = k * 2.399 + i * .9 + r() * .5, d = 18 + 82 * Math.sqrt((k + .5) / ING[i][3]); out.push([d * Math.cos(a), d * Math.sin(a), r() * 360]); } return [out, r]; };
-    ING.forEach((x, i) => {
-      let g = G.querySelector(`[data-k="${x[0]}"]`);
-      if (su.has(x[0]) && !g) {
-        const [p, r] = pos(i); g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.dataset.k = x[0];
-        g.innerHTML = p.map((q, k) => `<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${q[2] | 0})"><g class="cade" style="animation-delay:${k * 28}ms">${DISEGNI[x[0]](r)}</g></g>`).join(''); G.append(g);
-      } else if (!su.has(x[0]) && g) g.remove();
-      $(`[data-i="${x[0]}"]`).setAttribute('aria-pressed', su.has(x[0]));
-    });
+  const su = new Set(['mozzarella', 'basilico']);
+  if (quieto) $('.pz').classList.add('quieta');
+  const pizza = () => {
+    ING.forEach(x => { $(`.pz [data-k="${x[0]}"]`).classList.toggle('su', su.has(x[0])); $(`[data-i="${x[0]}"]`).setAttribute('aria-pressed', su.has(x[0])); });
     const prezzo = 5.5 + ING.filter(x => su.has(x[0])).reduce((s, x) => s + x[2], 0), m = MENU.find(q => q[3].length === su.size && q[3].every(k => su.has(k)));
     $('.conto b').textContent = eur(m ? m[2] : prezzo);
     $('.nome').textContent = m ? t(`That is our ${m[0]}.`, `È la nostra ${m[0]}.`) : su.size > 5 ? t('Brave. The oven will manage.', 'Coraggio. Il forno ce la fa.') : t('Tap what you want on it.', 'Tocca quello che ci vuoi sopra.');
@@ -69,7 +53,7 @@ export default (host, { t, view, on, fra, quieto }) => {
   on(host, 'click', e => {
     const b = e.target.closest('button, .tav'); if (!b) return; const d = b.dataset;
     if (d.v) vai(d.v);
-    else if (d.m) { su.clear(); G.innerHTML = ''; MENU[d.m][3].forEach(k => su.add(k)); pizza(); vai('crea'); }
+    else if (d.m) { su.clear(); MENU[d.m][3].forEach(k => su.add(k)); pizza(); vai('crea'); }
     else if (d.i) { su.has(d.i) ? su.delete(d.i) : su.add(d.i); pizza(); }
     else if (d.g || d.o) { if (d.g) gio = +d.g; else ora = d.o; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); sala(); }
     else if (d.p) { per = Math.max(1, Math.min(6, per + +d.p)); sala(); }
